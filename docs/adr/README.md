@@ -1,0 +1,21 @@
+# Architecture Decision Records (ADRs)
+
+This directory records **production architecture and technology decisions** for the Internal AI Platform (see [AGENTS.md](../../AGENTS.md)).
+
+## Scope Rule
+
+- **Record here:** Decisions that shape the production platform—GitOps tooling, ingress/AI gateways, authentication, quotas/FinOps, model serving, observability, security boundaries, and cloud/cluster design.
+- **Do NOT record here:** Local laptop tooling, emulator choices, or workstation-only workarounds. Local environments are disposable testbeds used to validate production-shaped configurations.
+
+## Lifecycle
+
+- **Proposed:** Under evaluation; not yet committed.
+- **Accepted:** Approved and active standard for this repository.
+- **Superseded:** Replaced by a newer ADR (link to the replacement).
+- **Deprecated:** No longer recommended for new work.
+
+## Index
+
+| ID | Title | Status | Date |
+| --- | --- | --- | --- |
+| _None yet_ | _ADRs will be added as production components are decided and delivered._ | — | — |

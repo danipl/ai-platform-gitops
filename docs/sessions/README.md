@@ -1,0 +1,12 @@
+# Session Recaps
+
+Post-session records documenting what was actually **configured, delivered, and decided** in each working session—built for future reference and learning.
+
+Each recap captures:
+1. Production capabilities and configurations delivered (paths, charts, manifests).
+2. Key architectural decisions and trade-offs made during the session (linked to ADRs in `docs/adr/` when applicable).
+3. Verification steps and open follow-ups for the next session.
+
+| Session | Focus | Status |
+| --- | --- | --- |
+| [001](./001-platform-vision-and-foundations.md) | Platform vision (OpenCode/Pi → company models), external provider routing, and repo boundaries | Complete |

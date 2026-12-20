@@ -8,11 +8,13 @@ A production-grade reference architecture for operating internal AI capabilities
 
 Engineering organizations adopting AI rapidly encounter a recurring operational gap: ad-hoc API keys, ungoverned model deployments, opaque token spend, and fragile local prototypes that do not survive production constraints.
 
-This repository defines a repeatable, vendor-neutral blueprint for building an internal AI platform that treats AI workloads as first-class production infrastructure. It addresses the core operational requirements of modern AI engineering:
+A concrete target use case is an **internal company AI platform** where developers use coding and AI agents (such as **OpenCode**, **Pi**, and similar tools) backed by **company-provided AI models**—both self-hosted and external foundation model providers.
+
+This repository defines a repeatable, vendor-neutral blueprint for building that platform as first-class production infrastructure:
 
 - **Hybrid Inference & Model Serving:** Unified routing and lifecycle management across self-hosted models and external foundation model providers.
-- **Agentic Workloads:** Isolated, auditable execution environments for autonomous and tool-using agents.
-- **Access & Cost Control:** Centralized authentication, quota enforcement, and chargeback visibility across teams and applications.
+- **Agentic Workloads:** Secure, auditable access and execution environments for developer agents (e.g., OpenCode, Pi) and autonomous tool-using agents.
+- **Access & Cost Control:** Centralized authentication, quota enforcement, rate limiting, and chargeback visibility across teams and applications.
 - **Declarative Operations:** Every platform capability expressed as version-controlled state and reconciled continuously on Kubernetes.
 
 ---
@@ -44,3 +46,8 @@ To avoid premature tool lock-in, no specific GitOps controllers, templating engi
 2. Evaluate candidate technologies and document trade-offs in `docs/adr/`.
 3. Implement the declarative configuration with full observability and production-parity defaults.
 4. Validate locally and promote through GitOps workflows.
+
+### Repository Separation
+- **Platform Implementation:** Declarative Helm charts, ArgoCD definitions, Kubernetes manifests, and overlays representing production-ready solutions (local environments exist only as disposable testbeds and do not drive architectural ADRs).
+- **[docs/adr/](docs/adr/README.md):** Production Architecture Decision Records (index, rationale, trade-offs, and consequences).
+- **[docs/sessions/](docs/sessions/README.md):** Post-session recaps of delivered configurations and decisions for ongoing reference and learning.
