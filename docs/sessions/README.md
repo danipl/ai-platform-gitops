@@ -10,3 +10,4 @@ Each recap captures:
 | Session | Focus | Status |
 | --- | --- | --- |
 | [001](./001-platform-vision-and-foundations.md) | Platform vision (OpenCode/Pi → company models), external provider routing, and repo boundaries | Complete |
+| [002](./002-local-k3d-cluster-bootstrap.md) | Local `k3d` cluster bootstrap (`ai-platform`), lifecycle `Makefile`, and cloud parity strategy | Complete |

@@ -10,6 +10,7 @@ Read only the context relevant to the active task before proposing or making cha
 | --- | --- |
 | Repository vision, pillars, and current status | `README.md` |
 | Creating branches, commits, or pull requests | `GIT.md` |
+| Local cluster lifecycle and repo tasks | `Makefile` (with `local/k3d-config.yaml`) |
 | Introducing, evaluating, or changing a tool/component | `docs/adr/` (existing ADRs and index, once created) |
 | Modifying a specific platform domain or manifest | Nearest domain `README.md` or local `AGENTS.md` (if present) |
 | Architectural or structural changes | All affected ADRs and root/domain documentation |
