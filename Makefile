@@ -1,6 +1,10 @@
 K3D_CONFIG   := local/k3d-config.yaml
 CLUSTER_NAME := $(shell yq '.metadata.name' $(K3D_CONFIG))
 
+ifeq ($(CLUSTER_NAME),)
+$(error CLUSTER_NAME is empty — is yq installed and local/k3d-config.yaml present?)
+endif
+
 .PHONY: cluster-up cluster-down cluster-status cluster-delete
 
 cluster-up:
