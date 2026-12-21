@@ -18,4 +18,4 @@ This directory records **production architecture and technology decisions** for 
 
 | ID | Title | Status | Date |
 | --- | --- | --- | --- |
-| _None yet_ | _ADRs will be added as production components are decided and delivered._ | — | — |
+| [ADR-0001](./ADR-0001-network-default-cni.md) | Network — adopt platform-default CNI, defer eBPF policy engine | Accepted | 2026-12-21 |
