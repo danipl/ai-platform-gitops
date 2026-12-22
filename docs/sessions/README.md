@@ -12,3 +12,4 @@ Each recap captures:
 | [001](./001-platform-vision-and-foundations.md) | Platform vision (OpenCode/Pi → company models), external provider routing, and repo boundaries | Complete |
 | [002](./002-local-k3d-cluster-bootstrap.md) | Local `k3d` cluster bootstrap (`ai-platform`), lifecycle `Makefile`, and cloud parity strategy | Complete |
 | [003](./003-network-cni-decision.md) | Network CNI decision (ADR-0001) and NetworkPolicy enforcement proof | Complete |
+| [004](./004-gitops-argocd-decision.md) | GitOps controller decision (ADR-0002: ArgoCD + App-of-Apps) | Complete |
