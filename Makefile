@@ -11,6 +11,7 @@ cluster-up:
 	@k3d cluster list | grep -q "^$(CLUSTER_NAME) " \
 		&& k3d cluster start $(CLUSTER_NAME) \
 		|| k3d cluster create --config $(K3D_CONFIG)
+	@docker ps -aq --filter "name=^/k3d-$(CLUSTER_NAME)-" | xargs docker update --restart=no >/dev/null
 
 cluster-down:
 	@k3d cluster list | grep -q "^$(CLUSTER_NAME) " \
