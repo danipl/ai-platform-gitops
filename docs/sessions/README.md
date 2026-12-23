@@ -13,3 +13,4 @@ Each recap captures:
 | [002](./002-local-k3d-cluster-bootstrap.md) | Local `k3d` cluster bootstrap (`ai-platform`), lifecycle `Makefile`, and cloud parity strategy | Complete |
 | [003](./003-network-cni-decision.md) | Network CNI decision (ADR-0001) and NetworkPolicy enforcement proof | Complete |
 | [004](./004-gitops-argocd-decision.md) | GitOps controller decision (ADR-0002: ArgoCD + App-of-Apps) | Complete |
+| [005](./005-argocd-bootstrap.md) | ArgoCD local bootstrap (`10.20.13` / `v3.6.7`), base/local values, and idempotent `Makefile` | Complete |
