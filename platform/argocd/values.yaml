@@ -1,0 +1,65 @@
+# Base ArgoCD Helm values (argo/argo-cd 10.20.13 / ArgoCD v3.6.7)
+# Production-parity defaults per ADR-0002 and AGENTS.md.
+# Environment-specific overrides live in overlays (e.g. local/argocd-values.yaml).
+
+global:
+  nodeSelector:
+    kubernetes.io/os: linux
+    platform.ai/nodepool: system
+  # In production EKS, pair the nodepool label with a taint and matching tolerations:
+  # tolerations:
+  #   - key: platform.ai/nodepool
+  #     operator: Equal
+  #     value: system
+  #     effect: NoSchedule
+
+# Unused components disabled until needed (ApplicationSets deferred per ADR-0002).
+applicationSet:
+  # This chart has no applicationSet.enabled flag; scale to 0 instead.
+  replicas: 0
+
+dex:
+  enabled: false
+
+notifications:
+  enabled: false
+
+# Explicit requests and memory limits (CPU limits omitted to avoid throttling syncs).
+controller:
+  resources:
+    requests:
+      cpu: 250m
+      memory: 256Mi
+    limits:
+      memory: 1Gi
+
+repoServer:
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      memory: 512Mi
+
+server:
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      memory: 256Mi
+
+redis:
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      memory: 128Mi
+
+configs:
+  cm:
+    # Bootstrap-only local admin account; disable (false) in prod once SSO/OIDC is configured.
+    admin.enabled: true
+    # Keep UI web terminal disabled.
+    exec.enabled: false
