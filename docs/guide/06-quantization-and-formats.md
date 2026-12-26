@@ -81,11 +81,13 @@ Decode is slow because each token needs one full read of the weights. **Speculat
 
 The mathematical rule for accepting tokens guarantees that the result follows the same probabilities as the big model alone. **You gain speed, not lower quality.**
 
-How much speed? It depends on how often the guesses are right:
+How much speed? It depends on how often each guessed token is accepted (`acceptance`). You always get **1** token (the big model's own token). You get a 2nd token if the 1st guess is right (chance `a`), a 3rd if the first two guesses are right (`a²`), and so on up to `draft_tokens` guesses (`a^k`). Adding `1 + a + a² + ... + a^k` simplifies to `(1 − a^(k+1)) / (1 − a)`:
 
 ```python
 def tokens_per_step(acceptance, draft_tokens):
     """Average number of tokens produced by one step of the big model."""
+    if acceptance == 1.0:
+        return draft_tokens + 1
     return (1 - acceptance ** (draft_tokens + 1)) / (1 - acceptance)
 
 for acceptance in (0.3, 0.5, 0.7, 0.9):
@@ -146,7 +148,7 @@ There are several ways to make the guesses:
 
 </details>
 
-Practice 1: (80 − 35.3 − 4) GB / 320 KiB ≈ 124,200 tokens, so about 30 users instead of 4.
+Practice 1: `80 GB` VRAM minus `35.3 GB` INT4 weights (`70.6B × 0.5 bytes`) minus `4 GB` overhead = `40.7 GB` free. Divided by `320 KiB` KV cache per token (Llama 3.1 70B from [chapter 3](03-gpu-and-vram.md)) ≈ `124,200` tokens, or about `30` users with `4,096` tokens each (instead of 4 in FP8).
 
 ## Go deeper
 

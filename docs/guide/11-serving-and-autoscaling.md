@@ -31,7 +31,7 @@ A **cold start** is the time from "we need one more replica" to "it answers requ
 
 ![Cold start](images/cold-start.svg)
 
-The weights are often the biggest part:
+The weights are often the biggest part. Take a 70B model in FP16 (`70.6B × 2 bytes ≈ 141 GB`):
 
 | Source | Speed (example) | Time for 141 GB |
 | --- | --- | --- |

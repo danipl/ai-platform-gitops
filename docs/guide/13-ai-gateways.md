@@ -86,10 +86,10 @@ class TokenBucket:
         self.level -= cost
         return True, 0
 
-team = TokenBucket(capacity=10_000, refill_per_second=1_000)  # 60,000 LLM tokens per minute
-print(team.allow(8_000, now=0))   # (True, 0)
-print(team.allow(5_000, now=1))   # (False, 2.0)  -> answer 429 with Retry-After: 2
-print(team.allow(5_000, now=3))   # (True, 0)
+team = TokenBucket(capacity=10_000, refill_per_second=1_000)  # 60,000 tokens/min
+print(team.allow(8_000, now=0))  # (True, 0)    -> 10k - 8k = 2k left
+print(team.allow(5_000, now=1))  # (False, 2.0) -> +1k refill = 3k; short 2k -> wait 2 s
+print(team.allow(5_000, now=3))  # (True, 0)    -> +2k refill = 5k; allowed (0 left)
 ```
 
 With several gateway replicas, the counters must be shared (for example in Redis). If not, a limit of 100 with 3 replicas becomes 300.
@@ -112,9 +112,10 @@ Rules for retries:
 import random
 
 def backoff(attempt, retry_after=None, base=0.5, cap=20):
-    """Seconds to wait before the next try ("full jitter")."""
+    """Wait between 0 and min(cap, base * 2**attempt) seconds ('full jitter')."""
     if retry_after is not None:
         return retry_after + random.uniform(0, 1)
+    # Ceiling doubles each try: 0.5, 1.0, 2.0, 4.0, 8.0 s (capped at 20 s).
     return random.uniform(0, min(cap, base * 2 ** attempt))
 
 RETRYABLE = {408, 429, 500, 502, 503, 504}

@@ -42,7 +42,7 @@ The size is easy to calculate:
 
 **KV bytes per token = 2 × layers × KV heads × head size × bytes per number**
 
-For Llama 3.1 8B: 2 × 32 × 8 × 128 × 2 bytes = **128 KiB per token**. A conversation with 8,192 tokens uses exactly 1 GiB.
+For Llama 3.1 8B: `2 × 32 × 8 × 128 × 2 bytes = 131,072 bytes =` **128 KiB per token** (`1 KiB = 1,024 bytes`). A conversation with 8,192 tokens uses `8,192 × 128 KiB =` **1 GiB**. For Llama 3.1 70B (80 layers instead of 32): `2 × 80 × 8 × 128 × 2 bytes =` **320 KiB per token**, so 8,192 tokens use **2.5 GiB**.
 
 > [!IMPORTANT]
 > The KV cache, not the weights, usually limits how many users you can serve. When people say "we are out of GPU memory in production", they usually mean the KV cache is full.
@@ -60,7 +60,7 @@ Model designers know this problem. Tricks such as **grouped-query attention** (s
 
 ITL and TPOT are almost the same. The difference: ITL measures each gap, TPOT is the average for one request.
 
-**Example.** TTFT is 0.4 s, ITL is 25 ms, and the answer has 300 tokens:
+**Example.** TTFT is 0.4 s, ITL is 25 ms (`0.025 s`), and the answer has 300 tokens. Because the first token is already included in TTFT, there are `300 − 1 = 299` gaps after it:
 
 `E2E = 0.4 + 299 × 0.025 = 7.9 seconds`
 

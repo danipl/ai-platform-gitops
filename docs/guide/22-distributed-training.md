@@ -75,7 +75,7 @@ After every step, all GPUs must exchange data. If the network is slow, expensive
 | **RDMA** | A network card reads the memory of another machine directly, without the CPU |
 | **GPUDirect RDMA** | The same, directly to GPU memory |
 
-A calculation shows why this matters. With DDP, an 8B model in BF16 has 16 GB of gradients. A common way to do all-reduce (*ring*) sends about two times this amount per GPU:
+A calculation shows why this matters. With DDP, an 8B model in BF16 has `8 billion × 2 bytes = 16 GB` of gradients. In a common ring all-reduce over `N` GPUs, each GPU sends `N − 1` of its `N` chunks around the ring **twice** (once to sum them, once to share the final sums) — almost `2×` the gradient size per GPU. Also remember network speed is in **gigabits** (`Gb/s`), so divide by 8 (`8 bits = 1 byte`) to get gigabytes (`GB/s`): `10 Gb/s = 1.25 GB/s`, `100 Gb/s = 12.5 GB/s`, `400 Gb/s = 50 GB/s`.
 
 ```python
 def allreduce_seconds(gradient_gb, network_gb_per_s, gpus):
@@ -109,7 +109,7 @@ A job that stops without an error is the classic problem. All GPUs show 100% (th
 
 ## Checkpoints and recovery
 
-A big cluster always has a failure somewhere. If one machine fails once every 5 years on average, then in a cluster of 1,000 machines something fails about **every 44 hours**.
+A big cluster always has a failure somewhere. If one machine fails once every 5 years on average (`5 × 365 × 24 = 43,800 hours`), then in a cluster of 1,000 machines something fails about every `43,800 / 1,000 ≈` **44 hours**.
 
 Normally, one failed worker stops the complete job. A **checkpoint** saves the state, so you can continue.
 
@@ -122,7 +122,7 @@ A complete checkpoint contains:
 - The position in the dataset. If not, you train two times on the same data.
 - Random number state.
 
-How often should you save? Young's formula gives a good start:
+How often should you save? Young's formula balances time spent saving against average lost work (half an interval) when a crash hits. Below, `× 60` converts `mtbf_hours` to minutes so both values use the same unit:
 
 ```python
 import math

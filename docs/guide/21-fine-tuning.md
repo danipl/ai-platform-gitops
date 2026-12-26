@@ -41,7 +41,7 @@ Good reasons to fine-tune:
 4. The **optimizer** changes the weights a little.
 5. Repeat many times.
 
-Training needs much more memory than inference. For each weight, full training stores the weight, its gradient, and two more values for the common *Adam* optimizer. In a typical setup this is about 16 bytes per parameter. An 8B model needs **about 128 GB** just for this.
+Training needs much more memory than inference. In standard mixed-precision training with the *Adam* optimizer, each parameter needs **16 bytes**: the 16-bit weight (`2` bytes), its 16-bit gradient (`2` bytes), a 32-bit master copy of the weight (`4` bytes), and two 32-bit tracking numbers for Adam (`4 + 4 = 8` bytes). So an 8B model needs `8 billion × 16 bytes ≈` **128 GB** just for this, before counting activations.
 
 ## LoRA
 
@@ -51,7 +51,7 @@ Training needs much more memory than inference. For each weight, full training s
 
 Why can this work? The *change* that a model needs for one task is much simpler than the model itself. Two small matrices are enough to describe it.
 
-The result is an **adapter**: a file with some megabytes instead of many gigabytes.
+The result is an **adapter**: a file with some megabytes instead of many gigabytes. For a typical `4,096 × 4,096` layer matrix (`16,777,216` numbers), LoRA trains two thin matrices of shape `4,096 × rank` and `rank × 4,096`, whose product matches the original shape with far fewer numbers:
 
 ```python
 def lora_parameters(rows, columns, rank):

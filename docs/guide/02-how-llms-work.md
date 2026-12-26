@@ -130,6 +130,8 @@ The model gives probabilities. **Sampling** is the way we choose one token from 
 - **Temperature** changes how brave the choice is. A low value almost always takes the top token. A high value gives other tokens a chance.
 - **Top-p** cuts the list. With `top_p = 0.9`, the model keeps the most likely tokens until their probabilities add up to 90%, and ignores the rest.
 
+In the example below, `scores` are the raw numbers (called *logits*) the model gives each candidate next word before converting them to percentages. Dividing by a small temperature makes the gap between the top word and the rest much larger; dividing by a large temperature shrinks the gaps. When `top_p` drops the low-chance words (`"falling"` and `"cheese"`), it divides the remaining probabilities by their new sum (`total`) so they add up to 100% again (so `"blue"` rises from `0.68` to `0.71`):
+
 ```python
 import math
 

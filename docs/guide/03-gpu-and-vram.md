@@ -48,6 +48,8 @@ Three things live in VRAM:
 
 **Weights = number of parameters × bytes per parameter**
 
+The table below uses real parameter counts from Llama 3.1: the "8B" model has 8.03 billion parameters, and the "70B" model has 70.6 billion (which is why 70.6 × 2 = 141 GB).
+
 | Precision | Bytes per number | 8B model | 70B model |
 | --- | --- | --- | --- |
 | FP32 | 4 | 32 GB | 282 GB |
@@ -61,7 +63,17 @@ Three things live in VRAM:
 
 The second row is a classic trap. The 70B model "fits" in 80 GB, but almost no memory remains for users. **A model that fits is not a model you can serve.**
 
-This small calculator does the maths. Keep it, because you will use it often:
+To see how many tokens fit in the remaining VRAM, we also need the **KV cache size per token**. Each token stores two vectors (one Key and one Value) in every layer of the model:
+
+**KV bytes per token = 2 × layers × KV heads × head size × bytes per number**
+
+- **2:** one Key vector and one Value vector (from [chapter 2](02-how-llms-work.md)).
+- **layers, KV heads, head size:** architecture numbers from the model's `config.json` file (Llama 3.1 8B has `32` layers, `8` KV heads, and head size `128`; Llama 3.1 70B has `80` layers, `8` KV heads, and head size `128`). [Chapter 4](04-prefill-decode-kv-cache.md) explains KV heads in more detail.
+- **bytes per number = 2:** by default the KV cache uses 16-bit numbers (`2` bytes), even when the weights use FP8 (`1` byte), unless you turn on KV cache quantization ([chapter 6](06-quantization-and-formats.md)).
+
+For Llama 3.1 8B that is `2 × 32 × 8 × 128 × 2 = 131,072 bytes = 128 KiB` per token (`1 KiB = 1,024 bytes`). For Llama 3.1 70B it is `2 × 80 × 8 × 128 × 2 = 327,680 bytes = 320 KiB` per token.
+
+This small calculator does the full maths (assuming `4 GB` of engine overhead and `4,096` tokens, or "4k", per user). Keep it, because you will use it often:
 
 ```python
 def weights_gb(params_billion, bits):
@@ -95,6 +107,8 @@ The result is clear: 111 users against 4 users, on the same GPU.
 For each new token, the GPU reads all weights once. This gives a simple upper limit:
 
 **max tokens per second for one user = memory bandwidth / size of the weights**
+
+Remember `1 TB/s = 1,000 GB/s`, so an H100's `3.35 TB/s` is `3,350 GB/s`:
 
 | Model on one H100 (3,350 GB/s) | Calculation | Limit |
 | --- | --- | --- |
@@ -159,7 +173,7 @@ The local cluster has no GPU. That is fine: scheduling, routing, and autoscaling
 
 </details>
 
-Practice 2: (141 − 70.6 − 4) GB / 320 KiB ≈ 202,600 tokens, so about 24 users with 8,192 tokens each.
+Practice 2: `141 GB` (H200 VRAM) minus `70.6 GB` (70B FP8 weights) minus `4 GB` (engine overhead) = `66.4 GB` free for KV cache. Divided by `320 KiB` per token (from the calculator above: `2 × 80 × 8 × 128 × 2 bytes`) ≈ `202,600` tokens, or about `24` users with `8,192` tokens (`8k`) each.
 
 ## Go deeper
 

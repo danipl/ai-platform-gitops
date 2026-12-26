@@ -74,7 +74,8 @@ def check(case):
     return complete and not forbidden
 
 def confidence_95(passed, n):
-    """Wilson interval: the range where the true pass rate probably is."""
+    """Wilson interval: the range where the true pass rate probably is.
+    p is the observed pass rate; z = 1.96 is the standard factor for 95% confidence."""
     z, p = 1.96, passed / n
     middle = (p + z * z / (2 * n)) / (1 + z * z / n)
     half = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / (1 + z * z / n)

@@ -20,7 +20,7 @@ In [chapter 2](02-how-llms-work.md) you learned that similar meaning gives simil
 
 ![Embedding space](images/embedding-space.svg)
 
-The usual way to compare two vectors is **cosine similarity**. It looks at the angle between them: 1 means the same direction, 0 means no relation.
+The usual way to compare two vectors is **cosine similarity**. It multiplies matching positions (`dot`) and divides by the lengths of both vectors (`math.hypot`), so only the direction (angle) matters: `1` means the same direction, `0` means no relation.
 
 ```python
 import math
@@ -76,9 +76,9 @@ The quality of an ANN index is measured with **recall**: how many of the *true* 
 
 ### How much memory?
 
-**memory ≈ number of vectors × dimensions × 4 bytes × about 1.5** (extra space for the HNSW graph and metadata)
+**memory ≈ number of vectors × dimensions × 4 bytes × about 1.5**
 
-Example: 5 million vectors with 1,024 dimensions: 5,000,000 × 1,024 × 4 = 20 GB, so about 30 GB in total. Quantization works here too: storing each number in 8 bits saves 75% with a small loss in recall.
+Each dimension is normally a 32-bit number (`4 bytes`), and the `1.5` factor leaves room for the HNSW graph and metadata. Example: 5 million vectors with 1,024 dimensions need `5,000,000 × 1,024 × 4 ≈ 20 GB` for the raw vectors, so about `30 GB` in total (`20 × 1.5`). Quantization works here too: storing each number in 8 bits (`1 byte` instead of `4 bytes`) saves 75% of memory with a small loss in recall.
 
 ## Filters
 

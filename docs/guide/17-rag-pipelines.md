@@ -91,7 +91,7 @@ In a chat, the user writes: *"and how do I delete it?"* Alone, this is useless f
 - **Vector search** finds similar *meaning*.
 - **Keyword search** (usually the **BM25** method) finds exact *words*: error codes, names, versions.
 
-Each one misses things that the other finds. **Hybrid search** runs both and joins the lists. A simple and strong way to join them is **Reciprocal Rank Fusion** (RRF). It uses only the position in each list, not the scores, because the scores of the two systems cannot be compared:
+Each one misses things that the other finds. **Hybrid search** runs both and joins the lists. A simple and strong way to join them is **Reciprocal Rank Fusion** (RRF). It uses only the position in each list, not the scores, because the scores of the two systems cannot be compared. Each document earns `1 / (k + position)` points from every list where it appears, and the points are added up. The constant `k = 60` (a standard value from the original RRF paper) softens the gap between rank 1 and rank 2, so a document near the top of *both* lists (`exit-codes`: rank 2 + rank 1) beats one that is #1 in only one list:
 
 ```python
 def rrf(*rankings, k=60):
@@ -165,14 +165,14 @@ def mrr(results, relevant):
     return next((1 / i for i, d in enumerate(results, 1) if d in relevant), 0.0)
 
 tests = [  # (search result, chunks that a person marked as right)
-    (["a", "b", "c", "d"], {"b"}),
-    (["x", "y", "z", "q"], {"q", "x"}),
-    (["m", "n", "o", "p"], {"k"}),
+    (["a", "b", "c", "d"], {"b"}),       # recall@3 = 1/1 = 1.0,  RR = 1/2 = 0.5
+    (["x", "y", "z", "q"], {"q", "x"}),  # recall@3 = 1/2 = 0.5,  RR = 1/1 = 1.0 ("q" is 4th)
+    (["m", "n", "o", "p"], {"k"}),       # recall@3 = 0/1 = 0.0,  RR = 0.0
 ]
 print("recall@3:", round(sum(recall_at_k(r, rel, 3) for r, rel in tests) / 3, 2))
-# recall@3: 0.5
+# recall@3: 0.5  (average of 1.0, 0.5, 0.0)
 print("MRR:", round(sum(mrr(r, rel) for r, rel in tests) / 3, 2))
-# MRR: 0.5
+# MRR: 0.5       (average of 0.5, 1.0, 0.0)
 ```
 
 ### How to start

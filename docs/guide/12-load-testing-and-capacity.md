@@ -79,8 +79,11 @@ def kv_tokens_needed(rps, seconds_per_request, tokens_per_request):
 
 peak_rps = 12            # from your logs: the busiest minute, not the daily average
 rps_per_replica = 4      # from your load test, at the SLO
-print("replicas:", replicas(peak_rps, rps_per_replica))                   # replicas: 5
+# ceil(12 * 1.30 / 4) + 1 spare = ceil(3.9) + 1 = 5 replicas
+print("replicas:", replicas(peak_rps, rps_per_replica))
+# Little's law: 4 rps * 8 s = 32 active requests * 3,000 tokens = 96,000 tokens
 print("KV tokens per replica:", kv_tokens_needed(rps_per_replica, 8, 3000))
+# replicas: 5
 # KV tokens per replica: 96000
 ```
 

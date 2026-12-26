@@ -132,7 +132,7 @@ In [chapter 4](04-prefill-decode-kv-cache.md) you saw that prefill needs compute
 
 **Costs**
 
-- You must move a lot of data. A prompt with 10,000 tokens on the 70B model is about 3.3 GB of KV cache. At 50 GB/s this takes 66 ms. On a normal 10 Gb/s network it takes 2.6 seconds, which destroys the benefit.
+- You must move a lot of data. A prompt with 10,000 tokens on the 70B model (`320 KiB/token` from [chapter 3](03-gpu-and-vram.md)) is about `3.3 GB` of KV cache. At `50 GB/s` (400 Gb/s InfiniBand) that takes `3.3 / 50 = 66 ms`. On a normal `10 Gb/s` network (10 gigabits = `10 / 8 = 1.25 GB/s`) it takes `3.3 / 1.25 ≈ 2.6 seconds`, which destroys the benefit.
 - More parts can fail, and there are two pools to size and upgrade together.
 
 > [!NOTE]

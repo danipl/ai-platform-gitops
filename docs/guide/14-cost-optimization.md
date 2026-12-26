@@ -24,6 +24,10 @@ The formula for your own GPU:
 
 **cost per million tokens = GPU price per hour / (tokens per second × 3,600 × load / 1,000,000)**
 
+Here `3,600` is the number of seconds in one hour, so `tokens per second × 3,600 × load` is how many tokens the GPU actually produces per hour. Dividing by `1,000,000` (`1e6`) converts that into millions of tokens.
+
+In the API function below, `cached_factor=0.1` means cached input tokens cost 10% of the normal input price (`$0.30` per million instead of `$3`).
+
 ```python
 def own_gpu(price_per_hour, tokens_per_second, load):
     return price_per_hour / (tokens_per_second * 3600 * load / 1e6)
@@ -34,12 +38,12 @@ def api_call(inp, out, price_in, price_out, cached=0, cached_factor=0.1):
     return (input_cost + out * price_out) / 1e6
 
 # Example numbers, not real offers.
-print(f"${own_gpu(3.0, 2000, 1.00):.2f} at 100% load")      # $0.42 at 100% load
-print(f"${own_gpu(3.0, 2000, 0.10):.2f} at 10% load")       # $4.17 at 10% load
+print(f"${own_gpu(3.0, 2000, 1.00):.2f} at 100% load")  # $3 / 7.2M tokens = $0.42
+print(f"${own_gpu(3.0, 2000, 0.10):.2f} at 10% load")   # $3 / 0.72M tokens = $4.17
 
-# An agent step: 20,000 tokens in, 400 out, at $3 in / $15 out.
-print(f"${api_call(20_000, 400, 3, 15):.4f} without cache")        # $0.0660 without cache
-print(f"${api_call(20_000, 400, 3, 15, cached=18_000):.4f} with cache")  # $0.0174 with cache
+# Agent step: 20,000 tokens in ($3/1M), 400 out ($15/1M).
+print(f"${api_call(20_000, 400, 3, 15):.4f} without cache")        # $0.0660
+print(f"${api_call(20_000, 400, 3, 15, cached=18_000):.4f} with cache")  # $0.0174
 ```
 
 Two lessons:
@@ -59,7 +63,7 @@ The rules differ by provider. As an example, for the Claude API (December 2026):
 | Write to the cache, kept 1 hour | 2 × |
 | Read from the cache | 0.1 × for most models |
 
-The first write costs more. With the 5-minute option, you already save money when the same prefix is used **one more time**: 1.25 + 0.1 = 1.35, against 2.0 without a cache.
+The first write costs more. With the 5-minute option, you already save money when the same prefix is used **one more time**: `1.25` (first call, write) + `0.1` (second call, read) = `1.35`, against `1.0 + 1.0 = 2.0` for two uncached calls.
 
 Some providers do this automatically, others need a marker in the request. Prefixes must also have a minimum length. Always check the current documentation.
 
@@ -155,7 +159,7 @@ OWASP lists this problem as **Unbounded Consumption**: an attacker, or a bug, us
 
 </details>
 
-Practice 1: 3 / (2,000 × 3,600 / 1,000,000) = 0.42 dollars at full load. 0.42 / 1.50 = 28%. Above about 28% average load, your own GPU is cheaper (without operation costs).
+Practice 1: at 100% load, `$3 / (2,000 × 3,600 / 1,000,000) = $0.42` per million tokens. At lower `load`, the cost is `$0.42 / load`. Setting `$0.42 / load = $1.50` gives `load = 0.42 / 1.50 = 28%`. Above about 28% average load, your own GPU is cheaper (without operation costs).
 
 ## Go deeper
 
