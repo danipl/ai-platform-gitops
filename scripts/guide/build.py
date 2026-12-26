@@ -150,7 +150,64 @@ def to_html(path: Path, sections: list[tuple[int, str, str]]) -> str:
     out = re.sub(r"<code>(--?\w+)", r'<code><span class="flag">\1</span>', out)
     out = re.sub(r"<table>.*?</table>", lambda m: m[0].replace("<table>", '<table class="long">') if m[0].count("<tr>") > 16 else m[0], out, flags=re.S)
     out = re.sub(r"<p>(<img [^>]*?>)</p>", r"<figure>\1</figure>", out)
+    out = improve_page_breaks(out)
     return out
+
+
+def improve_page_breaks(html_text: str) -> str:
+    """Prevent awkward page splits between headings, lead-in lines, and visual blocks."""
+    # Match a single <p>...</p> without ever crossing another block element.
+    p_tag = r'<p(?:\s+class="lead-in")?>(?:(?!</?(?:p|div|table|ul|ol|h[1-6]|figure|blockquote)\b).)*?</p>'
+
+    # 1. Never orphan a lead-in paragraph ending with ':' before a list, table, code, or figure.
+    html_text = re.sub(
+        r"<p>((?:(?!</?(?:p|div|table|ul|ol|h[1-6]|figure|blockquote)\b).)*?:)</p>"
+        r'(\s*(?:<ul|<ol|<table|<figure|<div class="code"))',
+        r'<p class="lead-in">\1</p>\2',
+        html_text,
+        flags=re.S,
+    )
+
+    # 2. Keep a heading (h2/h3) + 0-2 short intro paragraphs together with an immediately
+    #    following figure, compact table, compact code block, or short bullet list (<= 5 items).
+    block_re = re.compile(
+        r"(<h[23][^>]*>(?:(?!</h[23]>).)*?</h[23]>)"
+        rf"((?:\s*{p_tag}){{0,2}})"
+        r"\s*"
+        r"(<figure>(?:(?!</figure>).)*?</figure>"
+        r"|<table>(?:(?!</table>).)*?</table>"
+        r'|<div class="code">(?:(?!</div>\s*(?:<|$)).)*?</div></div>'
+        r"|<ul[^>]*>(?:(?!</ul>).)*?</ul>)",
+        flags=re.S,
+    )
+
+    def wrap_if_compact(m: re.Match) -> str:
+        heading, intros, body = m.group(1), m.group(2), m.group(3)
+        intro_text = re.sub(r"<[^>]+>", "", intros)
+        if len(intro_text) > 420:
+            return m.group(0)
+        if body.startswith("<table>") and body.count("<tr>") > 10:
+            return m.group(0)
+        if body.startswith('<div class="code">') and body.count("\n") > 18:
+            return m.group(0)
+        if body.startswith("<ul") and (body.count("<li>") > 5 or len(re.sub(r"<[^>]+>", "", body)) > 550):
+            return m.group(0)
+        return f'<div class="keep">{heading}{intros}\n{body}</div>'
+
+    html_text = block_re.sub(wrap_if_compact, html_text)
+
+    # 3. Keep short "Check yourself" + its questions + its Answers box together when compact.
+    check_re = re.compile(
+        r'(<h2[^>]*>Check yourself</h2>\s*<ol>(?:(?!</ol>).)*?</ol>\s*<div class="answers">(?:(?!</div>).)*?</div>)',
+        flags=re.S,
+    )
+    html_text = check_re.sub(
+        lambda m: f'<div class="keep">{m.group(1)}</div>'
+        if len(re.sub(r"<[^>]+>", "", m.group(1))) <= 1200
+        else m.group(0),
+        html_text,
+    )
+    return html_text
 
 
 def pdf_link(path: Path, href: str) -> str:
@@ -176,6 +233,9 @@ h1 { font-size: 25pt; margin: 0 0 6mm; letter-spacing: -.01em; }
 h2 { font-size: 15.5pt; margin: 7mm 0 2.2mm; }
 h3 { font-size: 12pt; margin: 6mm 0 1.5mm; }
 p, ul, ol { margin: 0 0 3mm; orphans: 3; widows: 3; }
+p.lead-in { break-after: avoid; }
+.keep { break-inside: avoid; }
+.keep > :last-child { margin-bottom: 3mm; }
 li { margin-bottom: 1mm; }
 ul, ol { padding-left: 6mm; }
 section.chapter { break-before: page; }
