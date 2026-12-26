@@ -33,6 +33,7 @@ from pygments.util import ClassNotFound
 
 ROOT = Path(__file__).resolve().parents[2]
 GUIDE = ROOT / "docs/guide"
+COVER_BG = GUIDE / "images/cover-bg.jpg"
 PDF = GUIDE / "ai-platform-engineering-guide.pdf"
 REPO_URL = "https://github.com/danipl/ai-platform-gitops/blob/main/"
 TITLE = "The AI Platform Engineering Guide"
@@ -102,6 +103,8 @@ def check() -> list[str]:
             if not alt.strip():
                 errors.append(f"{path.name}: image without alternative text")
     errors += [f"unused image {p.name}" for p in sorted((GUIDE / "images").glob("*.svg")) if p.name not in used_images]
+    if not COVER_BG.exists():
+        errors.append(f"missing cover background {COVER_BG.relative_to(ROOT)}")
     numbers = [int(p.name[:2]) for p in chapters()]
     if numbers != list(range(1, PARTS[-1][3] + 1)):
         errors.append(f"chapter files do not match PARTS: {numbers}")
@@ -199,11 +202,25 @@ blockquote.lead { background: #e9f1fb; font-size: 12.2pt; line-height: 1.45; mar
 .call.important { background: #efebfc; } .call.warning { background: #fdf3dc; } .call.caution { background: #fce8e8; }
 .answers { break-inside: avoid; margin: 3mm 0 5mm; padding: 3mm 4mm; border: .3mm dashed #b5b5b5; border-radius: 2mm; font-size: 9.7pt; }
 .answers > :last-child { margin-bottom: 0; }
-.cover { page: plain; height: 297mm; padding: 34mm 22mm 20mm; background: #10233d; color: #fff; display: flex; flex-direction: column; }
-.cover h1 { font-size: 41pt; line-height: 1.08; margin: 0 0 8mm; }
-.cover .sub { font-size: 15pt; line-height: 1.45; color: #cfdcec; max-width: 145mm; margin: 0 0 14mm; }
-.cover img { width: 100%; border-radius: 3mm; }
-.cover .foot { margin-top: auto; color: #cfdcec; font-size: 10.5pt; }
+.cover { page: plain; position: relative; width: 210mm; height: 297mm; overflow: hidden; background: #081121; color: #fff; }
+.cover-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center bottom; }
+.cover-scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7,15,30,.92) 0%, rgba(7,15,30,.72) 34%, rgba(7,15,30,.12) 56%, rgba(7,15,30,.28) 74%, rgba(7,15,30,.92) 100%); }
+.cover-accent { position: absolute; top: 0; left: 0; right: 0; height: 2.2mm; background: linear-gradient(90deg, #257de0 0%, #00b894 38%, #e0601f 70%, #6a4ce2 100%); }
+.cover-inner { position: relative; z-index: 1; height: 100%; padding: 18mm 20mm 16mm; display: flex; flex-direction: column; }
+.cover-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14mm; }
+.cover-kicker { font-size: 8.5pt; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #8db7e8; }
+.cover-badge { font-size: 8.2pt; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #d9e9fc; background: rgba(37,125,224,.18); border: .3mm solid rgba(114,174,242,.38); border-radius: 99px; padding: 1.4mm 3.6mm; }
+.cover-bar { width: 28mm; height: 1.2mm; border-radius: 1mm; background: linear-gradient(90deg, #257de0, #00b894); margin-bottom: 6mm; }
+.cover h1 { font-size: 42pt; font-weight: 800; line-height: 1.05; letter-spacing: -.025em; margin: 0 0 6mm; text-shadow: 0 2px 18px rgba(4,10,22,.65); }
+.cover .sub { font-size: 13.8pt; line-height: 1.48; color: #cfe0f4; max-width: 134mm; margin: 0; text-shadow: 0 1px 10px rgba(4,10,22,.7); }
+.cover-bottom { margin-top: auto; }
+.cover-parts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.4mm; padding: 4mm 4.5mm; margin-bottom: 5.5mm; background: rgba(8,17,33,.74); border: .3mm solid rgba(132,178,232,.22); border-radius: 3mm; backdrop-filter: blur(8px); }
+.cover-part { display: flex; align-items: flex-start; gap: 2mm; }
+.cover-dot { width: 2.2mm; height: 2.2mm; border-radius: 50%; margin-top: 1.3mm; flex-shrink: 0; }
+.cover-pname { font-size: 8.6pt; font-weight: 700; line-height: 1.25; color: #f2f7fd; }
+.cover-pch { font-size: 7.4pt; line-height: 1.3; color: #9db6d4; }
+.cover-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 3.8mm; border-top: .25mm solid rgba(160,198,240,.22); font-size: 8.8pt; color: #b7cde6; }
+.cover-repo { font: 8.2pt Menlo, "Liberation Mono", monospace; color: #8db7e8; }
 .part { page: plain; break-before: page; height: 297mm; padding: 88mm 24mm 24mm; color: #fff; }
 .part .num { font-size: 15pt; opacity: .92; margin: 0 0 3mm; }
 .part h1 { font-size: 38pt; margin: 0 0 6mm; }
@@ -258,7 +275,14 @@ def book(numbers: dict[str, int]) -> str:
         full.append(toc_line(1, sections[stem][0][1], stem, numbers))
         main.append(f'<section class="chapter">{bodies[stem]}</section>')
 
-    roadmap = (GUIDE / "images/roadmap.svg").as_uri()
+    cover_bg = COVER_BG.as_uri()
+    diagram_count = sum(body.count("<figure>") for body in bodies.values())
+    cover_parts = "".join(
+        f'<div class="cover-part"><span class="cover-dot" style="background:{color}"></span>'
+        f'<div><div class="cover-pname">{n}. {html.escape(name)}</div>'
+        f'<div class="cover-pch">Chapters {first}–{last}</div></div></div>'
+        for n, (name, _, first, last, color) in enumerate(PARTS, 1)
+    )
     intro = NAV.sub("", (GUIDE / "README.md").read_text(encoding="utf-8"))
     wanted = ["Who this is for", "How to use it", "Shortcuts", "About the facts in this guide"]
     parts = {m[0].split("\n", 1)[0][3:]: m[0] for m in re.finditer(r"^## .*?(?=^## |\Z)", intro, re.S | re.M)}
@@ -271,10 +295,27 @@ def book(numbers: dict[str, int]) -> str:
 
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><title>{TITLE}</title>
 <style>{CSS}{HtmlFormatter(style="friendly").get_style_defs(".code")}.code .highlight{{background:none}} .code .err{{border:0}}</style></head><body>
-<div class="cover"><h1>The AI Platform Engineering Guide</h1>
-<p class="sub">From GPUs to agents: a step-by-step path to run AI models fast, safely, and at a known cost.</p>
-<img src="{roadmap}" alt="Learning path in eight parts">
-<p class="foot">25 chapters, with pictures, runnable examples, and questions<br>{month} edition</p></div>
+<div class="cover">
+  <img class="cover-bg" src="{cover_bg}" alt="">
+  <div class="cover-scrim"></div>
+  <div class="cover-accent"></div>
+  <div class="cover-inner">
+    <div class="cover-top">
+      <span class="cover-kicker">Architecture &amp; Operations · Practical Reference</span>
+      <span class="cover-badge">{month} Edition</span>
+    </div>
+    <div class="cover-bar"></div>
+    <h1>The AI Platform<br>Engineering Guide</h1>
+    <p class="sub">From GPUs to agents: a step-by-step path to run AI models fast, safely, and at a known cost.</p>
+    <div class="cover-bottom">
+      <div class="cover-parts">{cover_parts}</div>
+      <div class="cover-foot">
+        <span>{len(chapters())} chapters · {diagram_count} diagrams · runnable Python · interview prep</span>
+        <span class="cover-repo">ai-platform-gitops</span>
+      </div>
+    </div>
+  </div>
+</div>
 <div class="toc" id="contents"><h1>Contents</h1>{"".join(short)}</div>
 <section class="chapter start">{start}</section>
 <div class="toc full"><h1>Detailed contents</h1>{"".join(full)}</div>

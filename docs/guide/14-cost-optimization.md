@@ -38,7 +38,7 @@ print(f"${own_gpu(3.0, 2000, 1.00):.2f} at 100% load")      # $0.42 at 100% load
 print(f"${own_gpu(3.0, 2000, 0.10):.2f} at 10% load")       # $4.17 at 10% load
 
 # An agent step: 20,000 tokens in, 400 out, at $3 in / $15 out.
-print(f"${api_call(20_000, 400, 3, 15):.4f} without cache")              # $0.0660 without cache
+print(f"${api_call(20_000, 400, 3, 15):.4f} without cache")        # $0.0660 without cache
 print(f"${api_call(20_000, 400, 3, 15, cached=18_000):.4f} with cache")  # $0.0174 with cache
 ```
 
@@ -123,6 +123,7 @@ The most useful number for the business is not cost per token. It is **cost per 
 - A hard budget limit per key, not only an alert.
 - An alert on *speed of spending*: "this hour costs 5 times more than the same hour yesterday".
 - A maximum number of steps for each agent run.
+- A reasoning budget (or low reasoning effort) for simple tasks. Hidden reasoning tokens are billed as output tokens, so they can multiply your bill even when the visible answer is short.
 - Separate keys for each application, so you can stop one without stopping all.
 
 OWASP lists this problem as **Unbounded Consumption**: an attacker, or a bug, uses your AI until the money is gone.

@@ -68,6 +68,7 @@ Short definitions in simple words. The number shows the chapter with the full ex
 | **RAG** | Finds documents and gives them to the model with the question | [17](17-rag-pipelines.md) |
 | **RDMA** | Network card reads the memory of another machine directly | [22](22-distributed-training.md) |
 | **ReAct** | Think, act, observe, repeat | [18](18-tools-and-mcp.md) |
+| **Reasoning tokens** | Hidden thinking tokens a model generates before the visible answer; billed as output | [4](04-prefill-decode-kv-cache.md), [14](14-cost-optimization.md) |
 | **Recall@k** | How many of the right results are in the first *k* | [17](17-rag-pipelines.md) |
 | **Reranker** | Small model that sorts search results more exactly | [17](17-rag-pipelines.md) |
 | **safetensors** | Safe standard format for model weights | [6](06-quantization-and-formats.md) |

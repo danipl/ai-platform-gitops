@@ -34,11 +34,13 @@ The plugin contract has two operations:
 
 ### Relevance to this repo
 
-k3d/k3s ships with a default CNI (flannel). Production parity requires the
-isolation features a richer CNI provides (network policies, tenant
-boundaries), so a local cluster that wants production-grade behavior should
-consider Cilium or Calico instead of the default. This ties directly to the
-AGENTS.md non-negotiables: namespace/tenant isolation and network boundaries.
+`k3d`/K3s ships with Flannel plus an embedded network-policy controller
+(kube-router), and production EKS uses AWS VPC CNI with Kubernetes
+`NetworkPolicy` support enabled. As recorded in
+[ADR-0001](../adr/ADR-0001-network-default-cni.md), both environments enforce
+standard default-deny `NetworkPolicy` boundaries without adding a second CNI.
+Cilium (and eBPF-based L7 policy or Hubble flow telemetry) is deferred until
+one of the revisit triggers in ADR-0001 fires.
 
 ---
 

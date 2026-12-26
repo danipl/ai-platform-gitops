@@ -34,6 +34,8 @@ The program that cuts text into tokens is the **tokenizer**. Here is a real resu
 
 A useful estimate for English is **1 token ≈ 4 characters ≈ 0.75 words**. Other languages, code, and logs usually need more tokens for the same length.
 
+Modern models can also read **images, PDFs, and audio**. These are turned into tokens too. One high-resolution screenshot can cost 1,000 tokens or more, and it counts toward your price, context window, and GPU memory just like text.
+
 Tokens matter because they are the unit of everything:
 
 - **Price:** providers charge per token. Output tokens cost more than input tokens.
