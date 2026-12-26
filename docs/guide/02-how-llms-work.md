@@ -60,7 +60,11 @@ A bigger window is not free. More tokens cost more money, more time, and more GP
 
 A computer cannot calculate with the word "server". So the model changes each token into a **vector**: a list of numbers, for example 4,096 numbers. This vector is called an **embedding**.
 
-The important idea: **similar meaning gives similar vectors**. "Pod" is close to "container" and far from "holiday".
+Where do those numbers come from? Inside the model there is a big lookup table (the **embedding table**) with one row for every token in the vocabulary. When training starts, the numbers are random. During training on billions of texts, the model adjusts them step by step so that tokens used in similar situations end up with similar numbers.
+
+When you send a request, the model does not invent the vector from scratch. It simply looks up the token's ID in that table and reads its row. The important result: **similar meaning gives similar vectors**. "Pod" is close to "container" and far from "holiday".
+
+At this first step, a token always gets the same starting vector, no matter the sentence. The word "bank" starts with the same numbers in *"river bank"* and *"bank account"*. The next step, self-attention, uses the surrounding words to give it the right meaning for *this* sentence.
 
 You will meet embeddings in two places:
 
@@ -73,39 +77,49 @@ Words depend on other words. In *"The server crashed because it was full"*, what
 
 ![Self-attention](images/attention.svg)
 
-**Self-attention** lets each token look at the earlier tokens and decide which ones matter. For every token, the model creates three vectors:
+**Self-attention** lets each token look back at the earlier tokens and decide which ones matter. For every token, the model creates three vectors from its embedding:
 
-| Vector | Question it answers | Library example |
+| Vector | Question it answers | In *"The server crashed because **it** was full"* |
 | --- | --- | --- |
-| **Query** (Q) | "What am I looking for?" | Your search words |
-| **Key** (K) | "What do I contain?" | The label on a book |
-| **Value** (V) | "What information do I give?" | The text in the book |
+| **Query** (Q) | "What am I looking for?" | **"it"** asks: *"Which earlier thing do I refer to?"* |
+| **Key** (K) | "What do I contain?" | **"server"** advertises: *"I am a noun and a machine."* **"crashed"** advertises: *"I am an action."* |
+| **Value** (V) | "What information do I give?" | **"server"** offers its meaning (a machine that can be full) to mix into **"it"**. |
 
-The model compares the Query of "it" with the Key of every earlier token. A good match gives a high weight. Then it mixes the Values, using these weights.
+How does the matching work? Take the tiny example in the code below:
 
-Here is the full calculation with tiny numbers:
+- `query` is the Query vector of **one** token (`"it"`). Real vectors have hundreds of numbers; here we shrink each vector to just **2 numbers** (imagine `[thing?, action?]`) so you can read it by hand.
+- `keys` has **3 entries**, one for each earlier token (`"The"`, `"server"`, `"crashed"`). Each entry also has **2 numbers**, the same length as `query`, so they can be compared position by position.
+- **Step 1 (score each match):** multiply the matching positions of `query` and each `key` and add them up (the *dot product*). For `"server"`, `1.0 × 2.0 + 0.0 × 0.2 = 2.0` (strong match). For `"The"`, `1.0 × 0.1 + 0.0 × 0.9 = 0.1` (weak match). Dividing by `√2` (the square root of the vector length) keeps the scores from growing too large.
+- **Step 2 (turn scores into weights):** *softmax* turns the scores into percentages that add up to 1. Here `"server"` gets `0.59` (59% of `"it"`'s attention).
+- **Step 3 (mix the Values):** the model then mixes 59% of `"server"`'s Value vector, 25% of `"crashed"`'s, and 15% of `"The"`'s into `"it"`. Now `"it"` carries the meaning of `"server"`.
 
 ```python
 import math
 
-# One query and three earlier tokens. Real vectors have hundreds of numbers.
+# Query of "it" (shrunk to 2 numbers) and Keys of 3 earlier tokens (2 numbers each).
 query = [1.0, 0.0]
 keys = {"The": [0.1, 0.9], "server": [2.0, 0.2], "crashed": [0.8, 0.5]}
 
-# 1. Compare the query with each key (dot product), and scale the result.
-scores = {w: sum(q * k for q, k in zip(query, key)) / math.sqrt(2) for w, key in keys.items()}
+# 1. Multiply matching positions and sum (dot product), then divide by sqrt(length).
+scores = {
+    word: sum(q * k for q, k in zip(query, key)) / math.sqrt(len(query))
+    for word, key in keys.items()
+}
 
 # 2. Softmax: turn scores into weights that add up to 1.
 total = sum(math.exp(s) for s in scores.values())
-weights = {w: math.exp(s) / total for w, s in scores.items()}
-print({w: round(v, 2) for w, v in weights.items()})
+weights = {word: math.exp(s) / total for word, s in scores.items()}
+print({word: round(w, 2) for word, w in weights.items()})
 # {'The': 0.15, 'server': 0.59, 'crashed': 0.25}
 ```
 
-A model does this many times in parallel (**attention heads**) and repeats it in many **layers**. Llama 3.1 8B has 32 layers.
+One attention check is not enough to understand a whole sentence, so a model scales it in two ways:
+
+- **Attention heads (many in parallel, per token):** one word can have several relationships at the same time. For `"it"`, one head can track *"which noun am I?"* (`server`), another can track *"what happened to me?"* (`crashed`), and another can track grammar. The model runs many small attention checks side by side (for example 32 heads) and combines the results.
+- **Layers (repeated in sequence, over all tokens):** every token runs this step, gets an updated vector, and passes into the next layer. Llama 3.1 8B has **32 layers** stacked one after another. Early layers learn simple patterns like grammar and nearby words; deeper layers build higher-level meaning like cause, intent, and logic — until the last layer predicts the next token.
 
 > [!IMPORTANT]
-> Remember the K and V vectors. The model needs the K and V of all earlier tokens in every round. Saving them is called the **KV cache**. It is the most important idea in LLM serving, and [chapter 4](04-prefill-decode-kv-cache.md) is about it.
+> Remember the K and V vectors. Because attention happens in every layer, the model needs the K and V of all earlier tokens **at every layer** in every round. Saving them is called the **KV cache**. It is the most important idea in LLM serving, and [chapter 4](04-prefill-decode-kv-cache.md) is about it.
 
 ## Temperature and top-p
 
