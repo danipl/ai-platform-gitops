@@ -73,6 +73,7 @@ Use this page to find a topic quickly, or as a checklist of the skills for an AI
 | Statistics for evals | [24](24-evals-and-cicd.md) | Small test sets give random "improvements" |
 | Fragmentation of GPUs | [10](10-gpu-scheduling.md) | Free GPUs that no job can use |
 | Model supply chain | [6](06-quantization-and-formats.md) | A model file can contain code |
+| Reasoning models and thinking budgets | [4](04-prefill-decode-kv-cache.md), [14](14-cost-optimization.md) | Hidden thinking tokens stretch latency, KV cache, and output bills |
 
 <!-- nav -->
 ← [Interview questions](interview-questions.md) | [Contents](README.md)

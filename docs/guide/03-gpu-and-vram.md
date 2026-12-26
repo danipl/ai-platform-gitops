@@ -117,7 +117,7 @@ There are two main ways to split a model over several GPUs:
 > [!TIP]
 > A simple rule: *tensor parallel inside the node, pipeline parallel between nodes*. In vLLM the options are `--tensor-parallel-size` and `--pipeline-parallel-size`.
 
-Many new models are **mixture of experts** (MoE). They have many weights, but each token uses only a part of them. So they need much VRAM, but less compute per token.
+Many new models are **mixture of experts** (MoE). They have many weights in total, but each token uses only a small active part of them. All weights must still fit in VRAM, so total parameters decide how many GPUs you need. Single-user decode speed, however, depends only on the *active* weights, so an MoE model can write much faster than a dense model of the same total size. Very large MoE models also use **expert parallelism**, placing different experts on different GPUs.
 
 ## Reading `nvidia-smi` correctly
 

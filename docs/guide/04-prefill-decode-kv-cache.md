@@ -73,6 +73,16 @@ What is fast enough? People read about 4 to 5 words per second, which is roughly
 
 Always look at **percentiles**, not averages. *p95 = 2 s* means that 95% of requests are faster than 2 seconds. Averages hide the unhappy users.
 
+### Reasoning models
+
+Some models generate hidden **reasoning tokens** (also called *thinking tokens*) before they write the visible answer. From a platform view, they change three things:
+
+- **Longer wait before visible text.** Prefill may finish in 0.3 seconds, yet the user waits 10 seconds while the model thinks. Track both TTFT and time to the first *visible* answer token.
+- **Much longer decode.** A short answer can hide 2,000 thinking tokens, so each request holds KV cache and GPU slots for much longer.
+- **Output limits.** Thinking tokens count toward `max_tokens`. If the limit is too low, the model stops mid-thought and returns an empty answer.
+
+Many reasoning models also ignore settings like `temperature`, and instead offer a *reasoning effort* or thinking budget control.
+
 ## Streaming
 
 With **streaming**, the server sends each token as soon as it exists. The total time does not change, but the user waits 0.4 seconds instead of 7.9 seconds to see something.
