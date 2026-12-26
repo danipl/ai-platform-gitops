@@ -5,12 +5,14 @@ ARGOCD_NAMESPACE     := argocd
 ARGOCD_CHART_VERSION := 10.20.13
 ARGOCD_VALUES        := platform/argocd/values.yaml
 ARGOCD_LOCAL_VALUES  := local/argocd-values.yaml
+ARGOCD_PROJECT_FILE  := platform/argocd/projects/platform-core.yaml
+ARGOCD_ROOT_APP_FILE := platform/bootstrap/root-app.yaml
 
 ifeq ($(CLUSTER_NAME),)
 $(error CLUSTER_NAME is empty — is yq installed and local/k3d-config.yaml present?)
 endif
 
-.PHONY: cluster-up cluster-down cluster-status cluster-delete argocd-install argocd-password argocd-portForward
+.PHONY: cluster-up cluster-down cluster-status cluster-delete argocd-install argocd-bootstrap argocd-password argocd-portForward
 
 cluster-up:
 	@k3d cluster list | grep -q "^$(CLUSTER_NAME) " \
@@ -33,6 +35,10 @@ argocd-install:
 		-f $(ARGOCD_LOCAL_VALUES) \
 		--wait \
 		--rollback-on-failure
+
+argocd-bootstrap:
+	@kubectl --context $(KUBE_CONTEXT) apply -f $(ARGOCD_PROJECT_FILE)
+	@kubectl --context $(KUBE_CONTEXT) apply -f $(ARGOCD_ROOT_APP_FILE)
 
 argocd-password:
 	@kubectl --context $(KUBE_CONTEXT) -n $(ARGOCD_NAMESPACE) \

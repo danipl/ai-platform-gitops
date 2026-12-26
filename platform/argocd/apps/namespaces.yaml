@@ -1,0 +1,28 @@
+# Platform namespace scaffolds Application (per ADR-0001 and ADR-0002).
+# Delivers ai-gateway, inference, and observability namespaces with
+# default-deny ingress NetworkPolicies.
+#
+# Intentionally omits resources-finalizer.argocd.argoproj.io to prevent
+# accidental cascade deletion of platform namespaces.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: platform-namespaces
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "-1"
+spec:
+  project: platform-core
+  source:
+    repoURL: https://github.com/danipl/ai-platform-gitops.git
+    targetRevision: main
+    path: platform/namespaces
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: argocd
+  syncPolicy:
+    automated:
+      prune: false
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=false
