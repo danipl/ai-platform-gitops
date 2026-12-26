@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 270" width="760" height="270" role="img" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif">
+<title>Four ways to give out a GPU: whole, MIG, time-slicing and MPS</title>
+<defs></defs>
+<rect width="760" height="270" rx="10" fill="#ffffff"/>
+<text x="104" y="28" font-size="14.5" fill="#191919" text-anchor="middle" font-weight="700">Whole GPU</text>
+<text x="104" y="46" font-size="12" fill="#5c5c5c" text-anchor="middle">Best for LLM serving</text>
+<rect x="20" y="60" width="168" height="120" rx="8" fill="#fafafa" stroke="#8a8a8a" stroke-width="1.5"/>
+<rect x="28" y="68" width="152" height="101" rx="5" fill="#e3eefb" stroke="#257de0" stroke-width="1.5"/>
+<text x="104" y="122.562" font-size="12.5" fill="#191919" text-anchor="middle" font-weight="700">Pod A</text>
+<text x="104" y="200" font-size="12" fill="#5c5c5c" text-anchor="middle">Strong isolation. Can waste</text>
+<text x="104" y="215.6" font-size="12" fill="#5c5c5c" text-anchor="middle">memory for small jobs.</text>
+<text x="288" y="28" font-size="14.5" fill="#191919" text-anchor="middle" font-weight="700">MIG</text>
+<text x="288" y="46" font-size="12" fill="#5c5c5c" text-anchor="middle">Hardware slices</text>
+<rect x="204" y="60" width="168" height="120" rx="8" fill="#fafafa" stroke="#8a8a8a" stroke-width="1.5"/>
+<rect x="212" y="68" width="152" height="41.5714" rx="5" fill="#e3eefb" stroke="#257de0" stroke-width="1.5"/>
+<text x="288" y="92.8482" font-size="12.5" fill="#191919" text-anchor="middle" font-weight="700">Pod A</text>
+<rect x="212" y="112.571" width="152" height="26.7143" rx="5" fill="#fdeadf" stroke="#e0601f" stroke-width="1.5"/>
+<text x="288" y="129.991" font-size="12.5" fill="#191919" text-anchor="middle" font-weight="700">Pod B</text>
+<rect x="212" y="142.286" width="152" height="26.7143" rx="5" fill="#dcf5ef" stroke="#009a7c" stroke-width="1.5"/>
+<text x="288" y="159.705" font-size="12.5" fill="#191919" text-anchor="middle" font-weight="700">Pod C</text>
+<text x="288" y="200" font-size="12" fill="#5c5c5c" text-anchor="middle">Strong isolation. Fixed slice</text>
+<text x="288" y="215.6" font-size="12" fill="#5c5c5c" text-anchor="middle">sizes.</text>
+<text x="472" y="28" font-size="14.5" fill="#191919" text-anchor="middle" font-weight="700">Time-slicing</text>
+<text x="472" y="46" font-size="12" fill="#5c5c5c" text-anchor="middle">Take turns</text>
+<rect x="388" y="60" width="168" height="120" rx="8" fill="#fafafa" stroke="#8a8a8a" stroke-width="1.5"/>
+<rect x="396" y="68" width="152" height="101" rx="5" fill="#fdf1d6" stroke="#c98a00" stroke-width="1.5"/>
+<text x="472" y="122.562" font-size="12.5" fill="#191919" text-anchor="middle" font-weight="700">A, then B, then C</text>
+<text x="472" y="200" font-size="12" fill="#5c5c5c" text-anchor="middle">No memory isolation. Good for</text>
+<text x="472" y="215.6" font-size="12" fill="#5c5c5c" text-anchor="middle">dev.</text>
+<text x="656" y="28" font-size="14.5" fill="#191919" text-anchor="middle" font-weight="700">MPS</text>
+<text x="656" y="46" font-size="12" fill="#5c5c5c" text-anchor="middle">Run together</text>
+<rect x="572" y="60" width="168" height="120" rx="8" fill="#fafafa" stroke="#8a8a8a" stroke-width="1.5"/>
+<rect x="580" y="68" width="152" height="101" rx="5" fill="#fdf1d6" stroke="#c98a00" stroke-width="1.5"/>
+<text x="656" y="122.562" font-size="12.5" fill="#191919" text-anchor="middle" font-weight="700">A + B + C at once</text>
+<text x="656" y="200" font-size="12" fill="#5c5c5c" text-anchor="middle">Weak isolation. Good for small</text>
+<text x="656" y="215.6" font-size="12" fill="#5c5c5c" text-anchor="middle">trusted jobs.</text>
+</svg>

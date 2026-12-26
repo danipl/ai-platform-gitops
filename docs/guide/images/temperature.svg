@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 280" width="760" height="280" role="img" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif">
+<title>Three bar charts: the same scores with temperature 0.3, 1.0 and 1.5</title>
+<defs></defs>
+<rect width="760" height="280" rx="10" fill="#ffffff"/>
+<text x="130" y="30" font-size="14" fill="#191919" text-anchor="middle" font-weight="700">temperature 0.3</text>
+<text x="130" y="48" font-size="12" fill="#5c5c5c" text-anchor="middle">almost always the top word</text>
+<line x1="30" y1="222" x2="235" y2="222" stroke="#8a8a8a" stroke-width="1.2"/>
+<rect x="34" y="78.7091" width="30" height="143.291" rx="2" fill="#257de0" stroke="none" stroke-width="1.5"/>
+<text x="49" y="72.7091" font-size="11.5" fill="#191919" text-anchor="middle">99%</text>
+<text x="49" y="238" font-size="11" fill="#5c5c5c" text-anchor="middle">blue</text>
+<rect x="75" y="220.653" width="30" height="1.34744" rx="2" fill="#257de0" stroke="none" stroke-width="1.5"/>
+<text x="90" y="214.653" font-size="11.5" fill="#191919" text-anchor="middle">1%</text>
+<text x="90" y="238" font-size="11" fill="#5c5c5c" text-anchor="middle">clear</text>
+<rect x="116" y="221" width="30" height="1" rx="2" fill="#257de0" stroke="none" stroke-width="1.5"/>
+<text x="131" y="215" font-size="11.5" fill="#191919" text-anchor="middle">&lt;1%</text>
+<text x="131" y="238" font-size="11" fill="#5c5c5c" text-anchor="middle">grey</text>
+<rect x="157" y="221" width="30" height="1" rx="2" fill="#257de0" stroke="none" stroke-width="1.5"/>
+<text x="172" y="215" font-size="11.5" fill="#191919" text-anchor="middle">&lt;1%</text>
+<text x="172" y="238" font-size="11" fill="#5c5c5c" text-anchor="middle">falling</text>
+<rect x="198" y="221" width="30" height="1" rx="2" fill="#257de0" stroke="none" stroke-width="1.5"/>
+<text x="213" y="215" font-size="11.5" fill="#191919" text-anchor="middle">&lt;1%</text>
+<text x="213" y="238" font-size="11" fill="#5c5c5c" text-anchor="middle">cheese</text>
+<text x="376" y="30" font-size="14" fill="#191919" text-anchor="middle" font-weight="700">temperature 1.0</text>
+<text x="376" y="48" font-size="12" fill="#5c5c5c" text-anchor="middle">the model&#x27;s own opinion</text>
+<line x1="276" y1="222" x2="481" y2="222" stroke="#8a8a8a" stroke-width="1.2"/>
+<rect x="280" y="123.254" width="30" height="98.7455" rx="2" fill="#257de0" stroke="none" stroke-width="1.5"/>
+<text x="295" y="117.254" font-size="11.5" fill="#191919" text-anchor="middle">68%</text>
+<text x="295" y="238" font-size="11" fill="#5c5c5c" text-anchor="middle">blue</text>
+<rect x="321" y="197.65" width="30" height="24.3503" rx="2" fill="#257de0" stroke="none" stroke-width="1.5"/>
+<text x="336" y="191.65" font-size="11.5" fill="#191919" text-anchor="middle">17%</text>
+<text x="336" y="238" font-size="11" fill="#5c5c5c" text-anchor="middle">clear</text>
+<rect x="362" y="205.677" width="30" height="16.3225" rx="2" fill="#257de0" stroke="none" stroke-width="1.5"/>
+<text x="377" y="199.677" font-size="11.5" fill="#191919" text-anchor="middle">11%</text>
+<text x="377" y="238" font-size="11" fill="#5c5c5c" text-anchor="middle">grey</text>
+<rect x="403" y="217.084" width="30" height="4.91625" rx="2" fill="#257de0" stroke="none" stroke-width="1.5"/>
+<text x="418" y="211.084" font-size="11.5" fill="#191919" text-anchor="middle">3%</text>
+<text x="418" y="238" font-size="11" fill="#5c5c5c" text-anchor="middle">falling</text>
+<rect x="444" y="221" width="30" height="1" rx="2" fill="#257de0" stroke="none" stroke-width="1.5"/>
+<text x="459" y="215" font-size="11.5" fill="#191919" text-anchor="middle">&lt;1%</text>
+<text x="459" y="238" font-size="11" fill="#5c5c5c" text-anchor="middle">cheese</text>
+<text x="622" y="30" font-size="14" fill="#191919" text-anchor="middle" font-weight="700">temperature 1.5</text>
+<text x="622" y="48" font-size="12" fill="#5c5c5c" text-anchor="middle">more surprise, more risk</text>
+<line x1="522" y1="222" x2="727" y2="222" stroke="#8a8a8a" stroke-width="1.2"/>
+<rect x="526" y="144.271" width="30" height="77.7295" rx="2" fill="#257de0" stroke="none" stroke-width="1.5"/>
+<text x="541" y="138.271" font-size="11.5" fill="#191919" text-anchor="middle">54%</text>
+<text x="541" y="238" font-size="11" fill="#5c5c5c" text-anchor="middle">blue</text>
+<rect x="567" y="191.434" width="30" height="30.5664" rx="2" fill="#257de0" stroke="none" stroke-width="1.5"/>
+<text x="582" y="185.434" font-size="11.5" fill="#191919" text-anchor="middle">21%</text>
+<text x="582" y="238" font-size="11" fill="#5c5c5c" text-anchor="middle">clear</text>
+<rect x="608" y="198.588" width="30" height="23.4117" rx="2" fill="#257de0" stroke="none" stroke-width="1.5"/>
+<text x="623" y="192.588" font-size="11.5" fill="#191919" text-anchor="middle">16%</text>
+<text x="623" y="238" font-size="11" fill="#5c5c5c" text-anchor="middle">grey</text>
+<rect x="649" y="211.48" width="30" height="10.5195" rx="2" fill="#257de0" stroke="none" stroke-width="1.5"/>
+<text x="664" y="205.48" font-size="11.5" fill="#191919" text-anchor="middle">7%</text>
+<text x="664" y="238" font-size="11" fill="#5c5c5c" text-anchor="middle">falling</text>
+<rect x="690" y="219.227" width="30" height="2.77292" rx="2" fill="#257de0" stroke="none" stroke-width="1.5"/>
+<text x="705" y="213.227" font-size="11.5" fill="#191919" text-anchor="middle">2%</text>
+<text x="705" y="238" font-size="11" fill="#5c5c5c" text-anchor="middle">cheese</text>
+<text x="380" y="266" font-size="12.5" fill="#5c5c5c" text-anchor="middle">Same model, same scores. Only the sampling setting changed.</text>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" width="760" height="300" role="img" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif">
+<title>What the gateway does for each type of error</title>
+<defs><marker id="h-555555" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#555555"/></marker></defs>
+<rect width="760" height="300" rx="10" fill="#ffffff"/>
+<rect x="20" y="116" width="130" height="62" rx="8" fill="#e3eefb" stroke="#257de0" stroke-width="1.5"/>
+<text x="85" y="151.55" font-size="14" fill="#191919" text-anchor="middle" font-weight="700">Call model</text>
+<rect x="360" y="16" width="380" height="56" rx="8" fill="#ddf1e0" stroke="#008a17" stroke-width="1.5"/>
+<text x="550" y="48.3875" font-size="13.5" fill="#191919" text-anchor="middle" font-weight="700">Return the answer</text>
+<path d="M151 147 L230 44 L359 44" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#h-555555)"/>
+<rect x="279.938" y="35.1875" width="24.125" height="17.625" rx="3" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<text x="292" y="48.4375" font-size="12.5" fill="#5c5c5c" text-anchor="middle">OK</text>
+<rect x="360" y="84" width="380" height="56" rx="8" fill="#fdf1d6" stroke="#c98a00" stroke-width="1.5"/>
+<text x="550" y="106.588" font-size="13.5" fill="#191919" text-anchor="middle" font-weight="700">Wait, then retry</text>
+<text x="550" y="126.037" font-size="12" fill="#5c5c5c" text-anchor="middle">obey Retry-After, add random delay, max 2 tries</text>
+<path d="M151 147 L230 112 L359 112" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#h-555555)"/>
+<rect x="258.938" y="103.188" width="66.125" height="17.625" rx="3" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<text x="292" y="116.438" font-size="12.5" fill="#5c5c5c" text-anchor="middle">429 or 503</text>
+<rect x="360" y="152" width="380" height="56" rx="8" fill="#fdeadf" stroke="#e0601f" stroke-width="1.5"/>
+<text x="550" y="174.587" font-size="13.5" fill="#191919" text-anchor="middle" font-weight="700">Fall back</text>
+<text x="550" y="194.037" font-size="12" fill="#5c5c5c" text-anchor="middle">next model in the list, if it can do the job</text>
+<path d="M151 147 L230 180 L359 180" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#h-555555)"/>
+<rect x="260.812" y="171.188" width="62.375" height="17.625" rx="3" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<text x="292" y="184.438" font-size="12.5" fill="#5c5c5c" text-anchor="middle">Still failing</text>
+<rect x="360" y="220" width="380" height="56" rx="8" fill="#fce3e3" stroke="#d93a3b" stroke-width="1.5"/>
+<text x="550" y="242.587" font-size="13.5" fill="#191919" text-anchor="middle" font-weight="700">Stop now</text>
+<text x="550" y="262.037" font-size="12" fill="#5c5c5c" text-anchor="middle">a retry can never fix a bad request</text>
+<path d="M151 147 L230 248 L359 248" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#h-555555)"/>
+<rect x="258.938" y="239.188" width="66.125" height="17.625" rx="3" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<text x="292" y="252.438" font-size="12.5" fill="#5c5c5c" text-anchor="middle">400 or 401</text>
+<text x="380" y="292" font-size="12.5" fill="#5c5c5c" text-anchor="middle">After the first token was streamed, a silent retry is not safe: the user already saw half an answer.</text>
+</svg>

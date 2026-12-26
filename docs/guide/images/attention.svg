@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" width="760" height="300" role="img" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif">
+<title>Attention weights: the word it looks mostly at the word server</title>
+<defs></defs>
+<rect width="760" height="300" rx="10" fill="#ffffff"/>
+<rect x="26" y="190" width="88" height="42" rx="8" fill="#e3eefb" stroke="#257de0" stroke-width="1.5"/>
+<text x="70" y="215.55" font-size="14" fill="#191919" text-anchor="middle" font-weight="700">The</text>
+<rect x="130" y="190" width="88" height="42" rx="8" fill="#e3eefb" stroke="#257de0" stroke-width="1.5"/>
+<text x="174" y="215.55" font-size="14" fill="#191919" text-anchor="middle" font-weight="700">server</text>
+<rect x="234" y="190" width="88" height="42" rx="8" fill="#e3eefb" stroke="#257de0" stroke-width="1.5"/>
+<text x="278" y="215.55" font-size="14" fill="#191919" text-anchor="middle" font-weight="700">crashed</text>
+<rect x="338" y="190" width="88" height="42" rx="8" fill="#e3eefb" stroke="#257de0" stroke-width="1.5"/>
+<text x="382" y="215.55" font-size="14" fill="#191919" text-anchor="middle" font-weight="700">because</text>
+<rect x="442" y="190" width="88" height="42" rx="8" fill="#fdeadf" stroke="#e0601f" stroke-width="1.5"/>
+<text x="486" y="215.55" font-size="14" fill="#191919" text-anchor="middle" font-weight="700">it</text>
+<rect x="546" y="190" width="88" height="42" rx="8" fill="#f2f2f2" stroke="#8a8a8a" stroke-width="1.5"/>
+<text x="590" y="215.55" font-size="14" fill="#191919" text-anchor="middle" font-weight="700">was</text>
+<rect x="650" y="190" width="88" height="42" rx="8" fill="#f2f2f2" stroke="#8a8a8a" stroke-width="1.5"/>
+<text x="694" y="215.55" font-size="14" fill="#191919" text-anchor="middle" font-weight="700">full</text>
+<path d="M486 188 C486 44, 70 44, 70 188" fill="none" stroke="#257de0" stroke-width="2.1" opacity="0.37"/>
+<path d="M486 188 C486 70, 174 70, 174 188" fill="none" stroke="#257de0" stroke-width="10.2" opacity="0.72"/>
+<path d="M486 188 C486 96, 278 96, 278 188" fill="none" stroke="#257de0" stroke-width="3.2" opacity="0.42"/>
+<path d="M486 188 C486 122, 382 122, 382 188" fill="none" stroke="#257de0" stroke-width="2.2" opacity="0.38"/>
+<text x="70" y="252" font-size="13" fill="#191919" text-anchor="middle">0.04</text>
+<text x="174" y="252" font-size="13" fill="#191919" text-anchor="middle" font-weight="700">0.62</text>
+<text x="278" y="252" font-size="13" fill="#191919" text-anchor="middle">0.12</text>
+<text x="382" y="252" font-size="13" fill="#191919" text-anchor="middle">0.05</text>
+<text x="486" y="252" font-size="13" fill="#191919" text-anchor="middle">0.17</text>
+<text x="590" y="252" font-size="12" fill="#5c5c5c" text-anchor="middle">not visible</text>
+<text x="694" y="252" font-size="12" fill="#5c5c5c" text-anchor="middle">not visible</text>
+<text x="380" y="26" font-size="14.5" fill="#191919" text-anchor="middle" font-weight="700">To understand &quot;it&quot;, the model looks back at every earlier token</text>
+<text x="380" y="282" font-size="12.5" fill="#5c5c5c" text-anchor="middle">The weights always add up to 1. A token can never look at tokens that come after it.</text>
+</svg>

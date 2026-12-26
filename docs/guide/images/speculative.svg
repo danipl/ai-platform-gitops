@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 280" width="760" height="280" role="img" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif">
+<title>Speculative decoding: a small model guesses four tokens, the big model checks them in one step</title>
+<defs><marker id="h-555555" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#555555"/></marker></defs>
+<rect width="760" height="280" rx="10" fill="#ffffff"/>
+<rect x="20" y="30" width="180" height="66" rx="8" fill="#dcf5ef" stroke="#009a7c" stroke-width="1.5"/>
+<text x="110" y="57.425" font-size="14" fill="#191919" text-anchor="middle" font-weight="700">1 Small draft model</text>
+<text x="110" y="77.5" font-size="12.5" fill="#5c5c5c" text-anchor="middle">guesses 4 tokens fast</text>
+<rect x="20" y="128" width="180" height="66" rx="8" fill="#e3eefb" stroke="#257de0" stroke-width="1.5"/>
+<text x="110" y="155.425" font-size="14" fill="#191919" text-anchor="middle" font-weight="700">2 Big target model</text>
+<text x="110" y="175.5" font-size="12.5" fill="#5c5c5c" text-anchor="middle">checks all 4 in one step</text>
+<rect x="250" y="40" width="78" height="46" rx="8" fill="#dcf5ef" stroke="#009a7c" stroke-width="1.5"/>
+<text x="289" y="67.55" font-size="14" fill="#191919" text-anchor="middle" font-weight="700">the</text>
+<rect x="250" y="138" width="78" height="46" rx="8" fill="#ddf1e0" stroke="#008a17" stroke-width="1.5"/>
+<text x="289" y="165.55" font-size="14" fill="#191919" text-anchor="middle" font-weight="700">OK</text>
+<path d="M289 87 L289 137" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#h-555555)"/>
+<rect x="338" y="40" width="78" height="46" rx="8" fill="#dcf5ef" stroke="#009a7c" stroke-width="1.5"/>
+<text x="377" y="67.55" font-size="14" fill="#191919" text-anchor="middle" font-weight="700">cat</text>
+<rect x="338" y="138" width="78" height="46" rx="8" fill="#ddf1e0" stroke="#008a17" stroke-width="1.5"/>
+<text x="377" y="165.55" font-size="14" fill="#191919" text-anchor="middle" font-weight="700">OK</text>
+<path d="M377 87 L377 137" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#h-555555)"/>
+<rect x="426" y="40" width="78" height="46" rx="8" fill="#dcf5ef" stroke="#009a7c" stroke-width="1.5"/>
+<text x="465" y="67.55" font-size="14" fill="#191919" text-anchor="middle" font-weight="700">sat</text>
+<rect x="426" y="138" width="78" height="46" rx="8" fill="#ddf1e0" stroke="#008a17" stroke-width="1.5"/>
+<text x="465" y="165.55" font-size="14" fill="#191919" text-anchor="middle" font-weight="700">OK</text>
+<path d="M465 87 L465 137" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#h-555555)"/>
+<rect x="514" y="40" width="78" height="46" rx="8" fill="#dcf5ef" stroke="#009a7c" stroke-width="1.5"/>
+<text x="553" y="67.55" font-size="14" fill="#191919" text-anchor="middle" font-weight="700">under</text>
+<rect x="514" y="138" width="78" height="46" rx="8" fill="#fce3e3" stroke="#d93a3b" stroke-width="1.5"/>
+<text x="553" y="165.55" font-size="14" fill="#191919" text-anchor="middle" font-weight="700">wrong</text>
+<path d="M553 87 L553 137" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#h-555555)"/>
+<rect x="612" y="138" width="128" height="46" rx="8" fill="#e3eefb" stroke="#257de0" stroke-width="1.5"/>
+<text x="676" y="156.237" font-size="13.5" fill="#191919" text-anchor="middle" font-weight="700">on</text>
+<text x="676" y="174.737" font-size="11" fill="#5c5c5c" text-anchor="middle">big model&#x27;s own token</text>
+<path d="M201 63 L248 63" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#h-555555)"/>
+<path d="M201 161 L248 161" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#h-555555)"/>
+<path d="M593 161 L611 161" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#h-555555)"/>
+<text x="20" y="230" font-size="14" fill="#191919" text-anchor="start" font-weight="700">3 Result: &quot;the cat sat on&quot; - 4 tokens for the price of about 1 big-model step.</text>
+<text x="20" y="256" font-size="12.5" fill="#5c5c5c" text-anchor="start">The output quality does not change, because the big model has the final word on every token.</text>
+</svg>

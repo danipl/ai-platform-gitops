@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" width="760" height="250" role="img" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif">
+<title>Bar showing how 80 GB of VRAM is used by an 8B and a 70B model</title>
+<defs></defs>
+<rect width="760" height="250" rx="10" fill="#ffffff"/>
+<text x="20" y="28" font-size="15" fill="#191919" text-anchor="start" font-weight="700">What fits in one 80 GB GPU?</text>
+<text x="150" y="87" font-size="13" fill="#191919" text-anchor="end" font-weight="700">8B model, FP16</text>
+<rect x="160" y="62" width="110" height="40" rx="3" fill="#257de0" stroke="none" stroke-width="1.5"/>
+<rect x="272" y="62" width="26" height="40" rx="3" fill="#f47230" stroke="none" stroke-width="1.5"/>
+<rect x="300" y="62" width="418" height="40" rx="3" fill="#00b894" stroke="none" stroke-width="1.5"/>
+<text x="150" y="149" font-size="13" fill="#191919" text-anchor="end" font-weight="700">70B model, FP8</text>
+<rect x="160" y="124" width="492.2" height="40" rx="3" fill="#257de0" stroke="none" stroke-width="1.5"/>
+<rect x="654.2" y="124" width="26" height="40" rx="3" fill="#f47230" stroke="none" stroke-width="1.5"/>
+<rect x="682.2" y="124" width="35.8" height="40" rx="3" fill="#00b894" stroke="none" stroke-width="1.5"/>
+<text x="168" y="87" font-size="13" fill="#fff" text-anchor="start" font-weight="700">16 GB</text>
+<text x="510" y="87" font-size="13" fill="#191919" text-anchor="middle" font-weight="700">60 GB left for KV cache</text>
+<text x="390" y="149" font-size="13" fill="#fff" text-anchor="middle" font-weight="700">70.6 GB of weights</text>
+<text x="738" y="178" font-size="12.5" fill="#191919" text-anchor="end" font-weight="700">only 5.4 GB for KV cache</text>
+<rect x="160" y="206" width="13" height="13" rx="2" fill="#257de0" stroke="none" stroke-width="1.5"/>
+<text x="179" y="217" font-size="12.5" fill="#5c5c5c" text-anchor="start">weights</text>
+<rect x="250" y="206" width="13" height="13" rx="2" fill="#f47230" stroke="none" stroke-width="1.5"/>
+<text x="269" y="217" font-size="12.5" fill="#5c5c5c" text-anchor="start">engine overhead (estimate)</text>
+<rect x="450" y="206" width="13" height="13" rx="2" fill="#00b894" stroke="none" stroke-width="1.5"/>
+<text x="469" y="217" font-size="12.5" fill="#5c5c5c" text-anchor="start">KV cache = room for users</text>
+</svg>

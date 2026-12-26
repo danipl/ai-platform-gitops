@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" width="760" height="330" role="img" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif">
+<title>Prefix caching reuses blocks from the start of the prompt until the first difference</title>
+<defs></defs>
+<rect width="760" height="330" rx="10" fill="#ffffff"/>
+<text x="20" y="49" font-size="13" fill="#191919" text-anchor="start" font-weight="700">Request 1</text>
+<rect x="104" y="22" width="166" height="44" rx="5" fill="#e3eefb" stroke="#257de0" stroke-width="1.5"/>
+<text x="187" y="48.0625" font-size="12.5" fill="#191919" text-anchor="middle" font-weight="700">System prompt</text>
+<rect x="274" y="22" width="116" height="44" rx="5" fill="#e3eefb" stroke="#257de0" stroke-width="1.5"/>
+<text x="332" y="48.0625" font-size="12.5" fill="#191919" text-anchor="middle" font-weight="700">Tool list</text>
+<rect x="394" y="22" width="116" height="44" rx="5" fill="#e3eefb" stroke="#257de0" stroke-width="1.5"/>
+<text x="452" y="48.0625" font-size="12.5" fill="#191919" text-anchor="middle" font-weight="700">Question A</text>
+<text x="522" y="49" font-size="13" fill="#191919" text-anchor="start">all computed</text>
+<text x="20" y="111" font-size="13" fill="#191919" text-anchor="start" font-weight="700">Request 2</text>
+<rect x="104" y="84" width="166" height="44" rx="5" fill="#dcf5ef" stroke="#009a7c" stroke-width="1.5"/>
+<text x="187" y="110.062" font-size="12.5" fill="#191919" text-anchor="middle" font-weight="700">System prompt</text>
+<rect x="274" y="84" width="116" height="44" rx="5" fill="#dcf5ef" stroke="#009a7c" stroke-width="1.5"/>
+<text x="332" y="110.062" font-size="12.5" fill="#191919" text-anchor="middle" font-weight="700">Tool list</text>
+<rect x="394" y="84" width="116" height="44" rx="5" fill="#fdeadf" stroke="#e0601f" stroke-width="1.5"/>
+<text x="452" y="110.062" font-size="12.5" fill="#191919" text-anchor="middle" font-weight="700">Question B</text>
+<text x="522" y="111" font-size="13" fill="#191919" text-anchor="start">290 of 410 reused</text>
+<text x="20" y="173" font-size="13" fill="#191919" text-anchor="start" font-weight="700">Request 3</text>
+<rect x="104" y="146" width="56" height="44" rx="5" fill="#fdeadf" stroke="#e0601f" stroke-width="1.5"/>
+<text x="132" y="172.062" font-size="12.5" fill="#191919" text-anchor="middle" font-weight="700">10:42</text>
+<rect x="164" y="146" width="166" height="44" rx="5" fill="#fdeadf" stroke="#e0601f" stroke-width="1.5"/>
+<text x="247" y="172.062" font-size="12.5" fill="#191919" text-anchor="middle" font-weight="700">System prompt</text>
+<rect x="334" y="146" width="116" height="44" rx="5" fill="#fdeadf" stroke="#e0601f" stroke-width="1.5"/>
+<text x="392" y="172.062" font-size="12.5" fill="#191919" text-anchor="middle" font-weight="700">Tool list</text>
+<rect x="454" y="146" width="116" height="44" rx="5" fill="#fdeadf" stroke="#e0601f" stroke-width="1.5"/>
+<text x="512" y="172.062" font-size="12.5" fill="#191919" text-anchor="middle" font-weight="700">Question C</text>
+<text x="582" y="173" font-size="13" fill="#191919" text-anchor="start" font-weight="700">nothing reused</text>
+<rect x="104" y="216" width="14" height="14" rx="2" fill="#dcf5ef" stroke="#009a7c" stroke-width="1.5"/>
+<text x="124" y="228" font-size="12.5" fill="#5c5c5c" text-anchor="start">reused from cache</text>
+<rect x="260" y="216" width="14" height="14" rx="2" fill="#fdeadf" stroke="#e0601f" stroke-width="1.5"/>
+<text x="280" y="228" font-size="12.5" fill="#5c5c5c" text-anchor="start">computed again</text>
+<rect x="400" y="216" width="14" height="14" rx="2" fill="#e3eefb" stroke="#257de0" stroke-width="1.5"/>
+<text x="420" y="228" font-size="12.5" fill="#5c5c5c" text-anchor="start">first time</text>
+<rect x="20" y="252" width="720" height="60" rx="8" fill="#fdf1d6" stroke="#c98a00" stroke-width="1.5"/>
+<text x="380" y="276.425" font-size="14" fill="#191919" text-anchor="middle" font-weight="700">Rule: stable content first, changing content last</text>
+<text x="380" y="296.5" font-size="12.5" fill="#5c5c5c" text-anchor="middle">Request 3 put a clock time at the start. One changed token breaks the cache for everything after it.</text>
+</svg>

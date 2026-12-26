@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" width="760" height="320" role="img" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif">
+<title>DDP copies the whole model to every GPU; FSDP splits it over all GPUs</title>
+<defs><marker id="h-555555" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#555555"/></marker></defs>
+<rect width="760" height="320" rx="10" fill="#ffffff"/>
+<text x="20" y="28" font-size="14" fill="#191919" text-anchor="start" font-weight="700">DDP: every GPU has the full model</text>
+<rect x="20" y="46" width="162" height="66" rx="8" fill="#e3eefb" stroke="#257de0" stroke-width="1.5"/>
+<text x="101" y="73.75" font-size="14" fill="#191919" text-anchor="middle" font-weight="700">Full model</text>
+<text x="101" y="93.35" font-size="12" fill="#5c5c5c" text-anchor="middle">data part 1</text>
+<rect x="194" y="46" width="162" height="66" rx="8" fill="#e3eefb" stroke="#257de0" stroke-width="1.5"/>
+<text x="275" y="73.75" font-size="14" fill="#191919" text-anchor="middle" font-weight="700">Full model</text>
+<text x="275" y="93.35" font-size="12" fill="#5c5c5c" text-anchor="middle">data part 2</text>
+<rect x="20" y="142" width="162" height="66" rx="8" fill="#e3eefb" stroke="#257de0" stroke-width="1.5"/>
+<text x="101" y="169.75" font-size="14" fill="#191919" text-anchor="middle" font-weight="700">Full model</text>
+<text x="101" y="189.35" font-size="12" fill="#5c5c5c" text-anchor="middle">data part 3</text>
+<rect x="194" y="142" width="162" height="66" rx="8" fill="#e3eefb" stroke="#257de0" stroke-width="1.5"/>
+<text x="275" y="169.75" font-size="14" fill="#191919" text-anchor="middle" font-weight="700">Full model</text>
+<text x="275" y="189.35" font-size="12" fill="#5c5c5c" text-anchor="middle">data part 4</text>
+<path d="M183 79 L193 79" fill="none" stroke="#555555" stroke-width="1.8" marker-start="url(#h-555555)" marker-end="url(#h-555555)"/>
+<path d="M183 175 L193 175" fill="none" stroke="#555555" stroke-width="1.8" marker-start="url(#h-555555)" marker-end="url(#h-555555)"/>
+<path d="M101 113 L101 141" fill="none" stroke="#555555" stroke-width="1.8" marker-start="url(#h-555555)" marker-end="url(#h-555555)"/>
+<path d="M275 113 L275 141" fill="none" stroke="#555555" stroke-width="1.8" marker-start="url(#h-555555)" marker-end="url(#h-555555)"/>
+<text x="20" y="234" font-size="12.5" fill="#5c5c5c" text-anchor="start">Simple and fast. The model must fit in one GPU.</text>
+<text x="400" y="28" font-size="14" fill="#191919" text-anchor="start" font-weight="700">FSDP / ZeRO: every GPU has a part</text>
+<rect x="400" y="46" width="162" height="66" rx="8" fill="#e3eefb" stroke="#257de0" stroke-width="1.5"/>
+<text x="481" y="73.75" font-size="14" fill="#191919" text-anchor="middle" font-weight="700">Shard 1 of 4</text>
+<text x="481" y="93.35" font-size="12" fill="#5c5c5c" text-anchor="middle">data part 1</text>
+<rect x="574" y="46" width="162" height="66" rx="8" fill="#dcf5ef" stroke="#009a7c" stroke-width="1.5"/>
+<text x="655" y="73.75" font-size="14" fill="#191919" text-anchor="middle" font-weight="700">Shard 2 of 4</text>
+<text x="655" y="93.35" font-size="12" fill="#5c5c5c" text-anchor="middle">data part 2</text>
+<rect x="400" y="142" width="162" height="66" rx="8" fill="#fdeadf" stroke="#e0601f" stroke-width="1.5"/>
+<text x="481" y="169.75" font-size="14" fill="#191919" text-anchor="middle" font-weight="700">Shard 3 of 4</text>
+<text x="481" y="189.35" font-size="12" fill="#5c5c5c" text-anchor="middle">data part 3</text>
+<rect x="574" y="142" width="162" height="66" rx="8" fill="#e9e4fb" stroke="#6a4ce2" stroke-width="1.5"/>
+<text x="655" y="169.75" font-size="14" fill="#191919" text-anchor="middle" font-weight="700">Shard 4 of 4</text>
+<text x="655" y="189.35" font-size="12" fill="#5c5c5c" text-anchor="middle">data part 4</text>
+<path d="M563 79 L573 79" fill="none" stroke="#555555" stroke-width="1.8" marker-start="url(#h-555555)" marker-end="url(#h-555555)"/>
+<path d="M563 175 L573 175" fill="none" stroke="#555555" stroke-width="1.8" marker-start="url(#h-555555)" marker-end="url(#h-555555)"/>
+<path d="M481 113 L481 141" fill="none" stroke="#555555" stroke-width="1.8" marker-start="url(#h-555555)" marker-end="url(#h-555555)"/>
+<path d="M655 113 L655 141" fill="none" stroke="#555555" stroke-width="1.8" marker-start="url(#h-555555)" marker-end="url(#h-555555)"/>
+<text x="400" y="234" font-size="12.5" fill="#5c5c5c" text-anchor="start">Fits big models. Needs more network traffic.</text>
+<rect x="20" y="252" width="716" height="52" rx="8" fill="#f2f2f2" stroke="#8a8a8a" stroke-width="1.5"/>
+<text x="378" y="272.587" font-size="13.5" fill="#191919" text-anchor="middle" font-weight="700">After every step all GPUs share their gradients (all-reduce)</text>
+<text x="378" y="292.037" font-size="12" fill="#5c5c5c" text-anchor="middle">NCCL does this over NVLink inside a server and InfiniBand or RoCE between servers</text>
+</svg>

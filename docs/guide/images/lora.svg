@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 290" width="760" height="290" role="img" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif">
+<title>LoRA freezes the big weight matrix and trains two small matrices next to it</title>
+<defs></defs>
+<rect width="760" height="290" rx="10" fill="#ffffff"/>
+<text x="20" y="28" font-size="14.5" fill="#191919" text-anchor="start" font-weight="700">One layer: 4,096 x 4,096 numbers</text>
+<rect x="30" y="50" width="170" height="170" rx="8" fill="#f2f2f2" stroke="#8a8a8a" stroke-width="1.5"/>
+<text x="115" y="125.2" font-size="26" fill="#191919" text-anchor="middle" font-weight="700">W</text>
+<text x="115" y="148.875" font-size="12.5" fill="#5c5c5c" text-anchor="middle">16,777,216 numbers,</text>
+<text x="115" y="165.125" font-size="12.5" fill="#5c5c5c" text-anchor="middle">frozen (not changed)</text>
+<text x="232" y="142" font-size="30" fill="#191919" text-anchor="middle">+</text>
+<rect x="270" y="50" width="44" height="170" rx="8" fill="#e9e4fb" stroke="#6a4ce2" stroke-width="1.5"/>
+<text x="292" y="141.5" font-size="20" fill="#191919" text-anchor="middle" font-weight="700">A</text>
+<text x="336" y="142" font-size="22" fill="#191919" text-anchor="middle">x</text>
+<rect x="360" y="110" width="170" height="44" rx="8" fill="#e9e4fb" stroke="#6a4ce2" stroke-width="1.5"/>
+<text x="445" y="138.5" font-size="20" fill="#191919" text-anchor="middle" font-weight="700">B</text>
+<text x="292" y="240" font-size="12.5" fill="#5c5c5c" text-anchor="middle">4,096 x 16</text>
+<text x="445" y="174" font-size="12.5" fill="#5c5c5c" text-anchor="middle">16 x 4,096</text>
+<rect x="570" y="50" width="172" height="170" rx="8" fill="#e9e4fb" stroke="#6a4ce2" stroke-width="1.5"/>
+<text x="656" y="123.9" font-size="24" fill="#191919" text-anchor="middle" font-weight="700">131,072</text>
+<text x="656" y="147.45" font-size="13" fill="#5c5c5c" text-anchor="middle">numbers to train: only</text>
+<text x="656" y="164.35" font-size="13" fill="#5c5c5c" text-anchor="middle">0.8%</text>
+<text x="380" y="264" font-size="13" fill="#191919" text-anchor="middle">LoRA: train only A and B (rank 16). QLoRA: the same, but W is stored in 4 bits to save VRAM.</text>
+<text x="380" y="282" font-size="12.5" fill="#5c5c5c" text-anchor="middle">One base model can serve many small adapters, for example one per team.</text>
+</svg>

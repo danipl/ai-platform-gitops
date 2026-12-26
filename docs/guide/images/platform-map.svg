@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" width="760" height="470" role="img" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif">
+<title>The layers of an AI platform, from users at the top to GPUs at the bottom</title>
+<defs><marker id="h-555555" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#555555"/></marker></defs>
+<rect width="760" height="470" rx="10" fill="#ffffff"/>
+<rect x="20" y="20" width="500" height="58" rx="8" fill="#f2f2f2" stroke="#8a8a8a" stroke-width="1.5"/>
+<text x="270" y="43.5875" font-size="14.5" fill="#191919" text-anchor="middle" font-weight="700">Users and apps</text>
+<text x="270" y="63.8125" font-size="12.5" fill="#5c5c5c" text-anchor="middle">Chat apps, coding agents (OpenCode, Pi), internal services</text>
+<text x="536" y="54" font-size="12" fill="#5c5c5c" text-anchor="start">Ch. 18-19</text>
+<path d="M270 79 L270 92" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#h-555555)"/>
+<rect x="20" y="93" width="500" height="58" rx="8" fill="#dcf5ef" stroke="#009a7c" stroke-width="1.5"/>
+<text x="270" y="116.588" font-size="14.5" fill="#191919" text-anchor="middle" font-weight="700">AI gateway</text>
+<text x="270" y="136.812" font-size="12.5" fill="#5c5c5c" text-anchor="middle">Login, quotas, routing, fallbacks, cost records</text>
+<text x="536" y="127" font-size="12" fill="#5c5c5c" text-anchor="start">Ch. 13-15</text>
+<path d="M270 152 L270 165" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#h-555555)"/>
+<rect x="20" y="166" width="500" height="58" rx="8" fill="#fdeadf" stroke="#e0601f" stroke-width="1.5"/>
+<text x="270" y="189.588" font-size="14.5" fill="#191919" text-anchor="middle" font-weight="700">Knowledge and tools</text>
+<text x="270" y="209.812" font-size="12.5" fill="#5c5c5c" text-anchor="middle">Vector database, RAG pipeline, MCP servers</text>
+<text x="536" y="200" font-size="12" fill="#5c5c5c" text-anchor="start">Ch. 16-18</text>
+<path d="M270 225 L270 238" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#h-555555)"/>
+<rect x="20" y="239" width="500" height="58" rx="8" fill="#e3eefb" stroke="#257de0" stroke-width="1.5"/>
+<text x="270" y="262.587" font-size="14.5" fill="#191919" text-anchor="middle" font-weight="700">Inference servers</text>
+<text x="270" y="282.812" font-size="12.5" fill="#5c5c5c" text-anchor="middle">vLLM, SGLang, TensorRT-LLM - or an external provider</text>
+<text x="536" y="273" font-size="12" fill="#5c5c5c" text-anchor="start">Ch. 4-8</text>
+<path d="M270 298 L270 311" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#h-555555)"/>
+<rect x="20" y="312" width="500" height="58" rx="8" fill="#e3eefb" stroke="#257de0" stroke-width="1.5"/>
+<text x="270" y="335.587" font-size="14.5" fill="#191919" text-anchor="middle" font-weight="700">Kubernetes</text>
+<text x="270" y="355.812" font-size="12.5" fill="#5c5c5c" text-anchor="middle">GPU scheduling, autoscaling, GitOps with Argo CD</text>
+<text x="536" y="346" font-size="12" fill="#5c5c5c" text-anchor="start">Ch. 9-12</text>
+<path d="M270 371 L270 384" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#h-555555)"/>
+<rect x="20" y="385" width="500" height="58" rx="8" fill="#f2f2f2" stroke="#8a8a8a" stroke-width="1.5"/>
+<text x="270" y="408.587" font-size="14.5" fill="#191919" text-anchor="middle" font-weight="700">GPUs and network</text>
+<text x="270" y="428.812" font-size="12.5" fill="#5c5c5c" text-anchor="middle">VRAM, NVLink, InfiniBand</text>
+<text x="536" y="419" font-size="12" fill="#5c5c5c" text-anchor="start">Ch. 3, 22</text>
+<rect x="620" y="20" width="62" height="423" rx="8" fill="#e9e4fb" stroke="#6a4ce2" stroke-width="1.5"/>
+<g transform="translate(651 231) rotate(90)" text-anchor="middle"><text y="-3" font-size="14.5" font-weight="700" fill="#191919">Observability</text><text y="15" font-size="12.5" fill="#5c5c5c">Metrics, traces, logs. Ch. 23</text></g>
+<rect x="690" y="20" width="62" height="423" rx="8" fill="#e9e4fb" stroke="#6a4ce2" stroke-width="1.5"/>
+<g transform="translate(721 231) rotate(90)" text-anchor="middle"><text y="-3" font-size="14.5" font-weight="700" fill="#191919">Quality</text><text y="15" font-size="12.5" fill="#5c5c5c">Evals and CI/CD. Ch. 24</text></g>
+<text x="270" y="462" font-size="12" fill="#5c5c5c" text-anchor="middle">Side columns touch every layer</text>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 240" width="760" height="240" role="img" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif">
+<title>Weight size of a 70B model at FP16, FP8 and INT4</title>
+<defs></defs>
+<rect width="760" height="240" rx="10" fill="#ffffff"/>
+<text x="20" y="28" font-size="15" fill="#191919" text-anchor="start" font-weight="700">Weights of a 70B model (70.6 billion numbers)</text>
+<text x="120" y="69" font-size="13" fill="#191919" text-anchor="end" font-weight="700">FP16 (16 bits)</text>
+<rect x="130" y="48" width="473.02" height="32" rx="3" fill="#257de0" stroke="none" stroke-width="1.5"/>
+<text x="140" y="69" font-size="13" fill="#fff" text-anchor="start" font-weight="700">141.2 GB</text>
+<text x="593.02" y="69" font-size="12.5" fill="#ffffff" text-anchor="end" font-weight="700">needs 2+ GPUs of 80 GB</text>
+<text x="120" y="115" font-size="13" fill="#191919" text-anchor="end" font-weight="700">FP8 (8 bits)</text>
+<rect x="130" y="94" width="236.51" height="32" rx="3" fill="#257de0" stroke="none" stroke-width="1.5"/>
+<text x="140" y="115" font-size="13" fill="#fff" text-anchor="start" font-weight="700">70.6 GB</text>
+<text x="408" y="115" font-size="12.5" fill="#5c5c5c" text-anchor="start">one 80 GB GPU, very little room for users</text>
+<text x="120" y="161" font-size="13" fill="#191919" text-anchor="end" font-weight="700">INT4 (4 bits)</text>
+<rect x="130" y="140" width="118.255" height="32" rx="3" fill="#257de0" stroke="none" stroke-width="1.5"/>
+<text x="140" y="161" font-size="13" fill="#fff" text-anchor="start" font-weight="700">35.3 GB</text>
+<text x="408" y="161" font-size="12.5" fill="#5c5c5c" text-anchor="start">one 80 GB GPU, good room. Check quality!</text>
+<line x1="398" y1="42" x2="398" y2="192" stroke="#d93a3b" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="398" y="210" font-size="12.5" fill="#d93a3b" text-anchor="middle" font-weight="700">80 GB GPU limit</text>
+</svg>

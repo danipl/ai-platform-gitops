@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" width="760" height="300" role="img" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif">
+<title>Decision: prompting, RAG or fine-tuning</title>
+<defs><marker id="h-555555" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#555555"/></marker></defs>
+<rect width="760" height="300" rx="10" fill="#ffffff"/>
+<rect x="20" y="24" width="190" height="60" rx="8" fill="#ddf1e0" stroke="#008a17" stroke-width="1.5"/>
+<text x="115" y="49.95" font-size="13.5" fill="#191919" text-anchor="middle" font-weight="700">Start here: better prompt +</text>
+<text x="115" y="66.825" font-size="13.5" fill="#191919" text-anchor="middle" font-weight="700">examples</text>
+<rect x="270" y="24" width="210" height="60" rx="8" fill="#f2f2f2" stroke="#8a8a8a" stroke-width="1.5"/>
+<text x="375" y="49.95" font-size="13.5" fill="#191919" text-anchor="middle" font-weight="700">Does an eval show it is good</text>
+<text x="375" y="66.825" font-size="13.5" fill="#191919" text-anchor="middle" font-weight="700">enough?</text>
+<rect x="560" y="24" width="180" height="60" rx="8" fill="#ddf1e0" stroke="#008a17" stroke-width="1.5"/>
+<text x="650" y="58.55" font-size="14" fill="#191919" text-anchor="middle" font-weight="700">Stop. Ship it.</text>
+<path d="M211 54 L269 54" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#h-555555)"/>
+<path d="M481 54 L559 54" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#h-555555)"/>
+<rect x="507.64" y="45.5" width="24.72" height="17" rx="3" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<text x="520" y="58.26" font-size="12" fill="#5c5c5c" text-anchor="middle">yes</text>
+<rect x="270" y="122" width="210" height="56" rx="8" fill="#f2f2f2" stroke="#8a8a8a" stroke-width="1.5"/>
+<text x="375" y="154.387" font-size="13.5" fill="#191919" text-anchor="middle" font-weight="700">What is missing?</text>
+<path d="M375 85 L375 121" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#h-555555)"/>
+<rect x="365.28" y="94.5" width="19.44" height="17" rx="3" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<text x="375" y="107.26" font-size="12" fill="#5c5c5c" text-anchor="middle">no</text>
+<rect x="20" y="218" width="220" height="64" rx="8" fill="#fdeadf" stroke="#e0601f" stroke-width="1.5"/>
+<text x="130" y="244.425" font-size="14" fill="#191919" text-anchor="middle" font-weight="700">Knowledge</text>
+<text x="130" y="264.5" font-size="12.5" fill="#5c5c5c" text-anchor="middle">facts, private or fresh: use RAG</text>
+<rect x="265" y="218" width="220" height="64" rx="8" fill="#e9e4fb" stroke="#6a4ce2" stroke-width="1.5"/>
+<text x="375" y="244.425" font-size="14" fill="#191919" text-anchor="middle" font-weight="700">Behaviour</text>
+<text x="375" y="264.5" font-size="12.5" fill="#5c5c5c" text-anchor="middle">format, tone, skill: fine-tune (LoRA)</text>
+<rect x="510" y="218" width="230" height="64" rx="8" fill="#e3eefb" stroke="#257de0" stroke-width="1.5"/>
+<text x="625" y="244.425" font-size="14" fill="#191919" text-anchor="middle" font-weight="700">Both</text>
+<text x="625" y="264.5" font-size="12.5" fill="#5c5c5c" text-anchor="middle">RAG first, then fine-tune</text>
+<path d="M269 150 L130 150 L130 217" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#h-555555)"/>
+<path d="M375 179 L375 217" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#h-555555)"/>
+<path d="M481 150 L625 150 L625 217" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#h-555555)"/>
+</svg>

@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" width="760" height="300" role="img" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif">
+<title>Without a KV cache every step recomputes all tokens; with it only the new token is computed</title>
+<defs></defs>
+<rect width="760" height="300" rx="10" fill="#ffffff"/>
+<text x="20" y="26" font-size="13.5" fill="#191919" text-anchor="start" font-weight="700">Without KV cache: redo everything</text>
+<rect x="20" y="44" width="52" height="38" rx="8" fill="#fdeadf" stroke="#e0601f" stroke-width="1.5"/>
+<text x="46" y="67.0625" font-size="12.5" fill="#191919" text-anchor="middle" font-weight="700">Why</text>
+<rect x="76" y="44" width="52" height="38" rx="8" fill="#fdeadf" stroke="#e0601f" stroke-width="1.5"/>
+<text x="102" y="67.0625" font-size="12.5" fill="#191919" text-anchor="middle" font-weight="700">is</text>
+<rect x="132" y="44" width="52" height="38" rx="8" fill="#fdeadf" stroke="#e0601f" stroke-width="1.5"/>
+<text x="158" y="67.0625" font-size="12.5" fill="#191919" text-anchor="middle" font-weight="700">the</text>
+<rect x="188" y="44" width="52" height="38" rx="8" fill="#fdeadf" stroke="#e0601f" stroke-width="1.5"/>
+<text x="214" y="67.0625" font-size="12.5" fill="#191919" text-anchor="middle" font-weight="700">sky</text>
+<rect x="20" y="100" width="52" height="38" rx="8" fill="#fdeadf" stroke="#e0601f" stroke-width="1.5"/>
+<text x="46" y="123.062" font-size="12.5" fill="#191919" text-anchor="middle" font-weight="700">Why</text>
+<rect x="76" y="100" width="52" height="38" rx="8" fill="#fdeadf" stroke="#e0601f" stroke-width="1.5"/>
+<text x="102" y="123.062" font-size="12.5" fill="#191919" text-anchor="middle" font-weight="700">is</text>
+<rect x="132" y="100" width="52" height="38" rx="8" fill="#fdeadf" stroke="#e0601f" stroke-width="1.5"/>
+<text x="158" y="123.062" font-size="12.5" fill="#191919" text-anchor="middle" font-weight="700">the</text>
+<rect x="188" y="100" width="52" height="38" rx="8" fill="#fdeadf" stroke="#e0601f" stroke-width="1.5"/>
+<text x="214" y="123.062" font-size="12.5" fill="#191919" text-anchor="middle" font-weight="700">sky</text>
+<rect x="244" y="100" width="52" height="38" rx="8" fill="#fdeadf" stroke="#e0601f" stroke-width="1.5"/>
+<text x="270" y="123.062" font-size="12.5" fill="#191919" text-anchor="middle" font-weight="700">blue</text>
+<rect x="20" y="156" width="52" height="38" rx="8" fill="#fdeadf" stroke="#e0601f" stroke-width="1.5"/>
+<text x="46" y="179.062" font-size="12.5" fill="#191919" text-anchor="middle" font-weight="700">Why</text>
+<rect x="76" y="156" width="52" height="38" rx="8" fill="#fdeadf" stroke="#e0601f" stroke-width="1.5"/>
+<text x="102" y="179.062" font-size="12.5" fill="#191919" text-anchor="middle" font-weight="700">is</text>
+<rect x="132" y="156" width="52" height="38" rx="8" fill="#fdeadf" stroke="#e0601f" stroke-width="1.5"/>
+<text x="158" y="179.062" font-size="12.5" fill="#191919" text-anchor="middle" font-weight="700">the</text>
+<rect x="188" y="156" width="52" height="38" rx="8" fill="#fdeadf" stroke="#e0601f" stroke-width="1.5"/>
+<text x="214" y="179.062" font-size="12.5" fill="#191919" text-anchor="middle" font-weight="700">sky</text>
+<rect x="244" y="156" width="52" height="38" rx="8" fill="#fdeadf" stroke="#e0601f" stroke-width="1.5"/>
+<text x="270" y="179.062" font-size="12.5" fill="#191919" text-anchor="middle" font-weight="700">blue</text>
+<rect x="300" y="156" width="52" height="38" rx="8" fill="#fdeadf" stroke="#e0601f" stroke-width="1.5"/>
+<text x="326" y="179.062" font-size="12.5" fill="#191919" text-anchor="middle" font-weight="700">?</text>
+<text x="400" y="26" font-size="13.5" fill="#191919" text-anchor="start" font-weight="700">With KV cache: compute one, reuse the rest</text>
+<rect x="400" y="44" width="52" height="38" rx="8" fill="#dcf5ef" stroke="#009a7c" stroke-width="1.5"/>
+<text x="426" y="67.0625" font-size="12.5" fill="#191919" text-anchor="middle" font-weight="700">Why</text>
+<rect x="456" y="44" width="52" height="38" rx="8" fill="#dcf5ef" stroke="#009a7c" stroke-width="1.5"/>
+<text x="482" y="67.0625" font-size="12.5" fill="#191919" text-anchor="middle" font-weight="700">is</text>
+<rect x="512" y="44" width="52" height="38" rx="8" fill="#dcf5ef" stroke="#009a7c" stroke-width="1.5"/>
+<text x="538" y="67.0625" font-size="12.5" fill="#191919" text-anchor="middle" font-weight="700">the</text>
+<rect x="568" y="44" width="52" height="38" rx="8" fill="#fdeadf" stroke="#e0601f" stroke-width="1.5"/>
+<text x="594" y="67.0625" font-size="12.5" fill="#191919" text-anchor="middle" font-weight="700">sky</text>
+<rect x="400" y="100" width="52" height="38" rx="8" fill="#dcf5ef" stroke="#009a7c" stroke-width="1.5"/>
+<text x="426" y="123.062" font-size="12.5" fill="#191919" text-anchor="middle" font-weight="700">Why</text>
+<rect x="456" y="100" width="52" height="38" rx="8" fill="#dcf5ef" stroke="#009a7c" stroke-width="1.5"/>
+<text x="482" y="123.062" font-size="12.5" fill="#191919" text-anchor="middle" font-weight="700">is</text>
+<rect x="512" y="100" width="52" height="38" rx="8" fill="#dcf5ef" stroke="#009a7c" stroke-width="1.5"/>
+<text x="538" y="123.062" font-size="12.5" fill="#191919" text-anchor="middle" font-weight="700">the</text>
+<rect x="568" y="100" width="52" height="38" rx="8" fill="#dcf5ef" stroke="#009a7c" stroke-width="1.5"/>
+<text x="594" y="123.062" font-size="12.5" fill="#191919" text-anchor="middle" font-weight="700">sky</text>
+<rect x="624" y="100" width="52" height="38" rx="8" fill="#fdeadf" stroke="#e0601f" stroke-width="1.5"/>
+<text x="650" y="123.062" font-size="12.5" fill="#191919" text-anchor="middle" font-weight="700">blue</text>
+<rect x="400" y="156" width="52" height="38" rx="8" fill="#dcf5ef" stroke="#009a7c" stroke-width="1.5"/>
+<text x="426" y="179.062" font-size="12.5" fill="#191919" text-anchor="middle" font-weight="700">Why</text>
+<rect x="456" y="156" width="52" height="38" rx="8" fill="#dcf5ef" stroke="#009a7c" stroke-width="1.5"/>
+<text x="482" y="179.062" font-size="12.5" fill="#191919" text-anchor="middle" font-weight="700">is</text>
+<rect x="512" y="156" width="52" height="38" rx="8" fill="#dcf5ef" stroke="#009a7c" stroke-width="1.5"/>
+<text x="538" y="179.062" font-size="12.5" fill="#191919" text-anchor="middle" font-weight="700">the</text>
+<rect x="568" y="156" width="52" height="38" rx="8" fill="#dcf5ef" stroke="#009a7c" stroke-width="1.5"/>
+<text x="594" y="179.062" font-size="12.5" fill="#191919" text-anchor="middle" font-weight="700">sky</text>
+<rect x="624" y="156" width="52" height="38" rx="8" fill="#dcf5ef" stroke="#009a7c" stroke-width="1.5"/>
+<text x="650" y="179.062" font-size="12.5" fill="#191919" text-anchor="middle" font-weight="700">blue</text>
+<rect x="680" y="156" width="52" height="38" rx="8" fill="#fdeadf" stroke="#e0601f" stroke-width="1.5"/>
+<text x="706" y="179.062" font-size="12.5" fill="#191919" text-anchor="middle" font-weight="700">?</text>
+<rect x="20" y="222" width="14" height="14" rx="2" fill="#fdeadf" stroke="#e0601f" stroke-width="1.5"/>
+<text x="40" y="234" font-size="12.5" fill="#5c5c5c" text-anchor="start">computed in this step</text>
+<rect x="200" y="222" width="14" height="14" rx="2" fill="#dcf5ef" stroke="#009a7c" stroke-width="1.5"/>
+<text x="220" y="234" font-size="12.5" fill="#5c5c5c" text-anchor="start">read from the cache</text>
+<text x="20" y="268" font-size="13" fill="#191919" text-anchor="start">The price: the cache lives in VRAM and grows with every token of every active user.</text>
+<text x="20" y="287" font-size="12.5" fill="#5c5c5c" text-anchor="start">Llama 3.1 8B: 128 KiB per token, so 8,192 tokens = 1 GiB.   Llama 3.1 70B: 320 KiB per token, so 2.5 GiB.</text>
+</svg>

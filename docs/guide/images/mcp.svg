@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" width="760" height="300" role="img" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif">
+<title>MCP: any client talks to any tool server with one protocol, through a gateway</title>
+<defs><marker id="h-555555" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#555555"/></marker></defs>
+<rect width="760" height="300" rx="10" fill="#ffffff"/>
+<rect x="20" y="34" width="130" height="52" rx="8" fill="#e3eefb" stroke="#257de0" stroke-width="1.5"/>
+<text x="85" y="54.75" font-size="13" fill="#191919" text-anchor="middle" font-weight="700">Coding agent</text>
+<text x="85" y="73.575" font-size="11.5" fill="#5c5c5c" text-anchor="middle">MCP client</text>
+<path d="M151 60 L269 134" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#h-555555)"/>
+<rect x="20" y="108" width="130" height="52" rx="8" fill="#e3eefb" stroke="#257de0" stroke-width="1.5"/>
+<text x="85" y="128.75" font-size="13" fill="#191919" text-anchor="middle" font-weight="700">Chat app</text>
+<text x="85" y="147.575" font-size="11.5" fill="#5c5c5c" text-anchor="middle">MCP client</text>
+<path d="M151 134 L269 134" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#h-555555)"/>
+<rect x="20" y="182" width="130" height="52" rx="8" fill="#e3eefb" stroke="#257de0" stroke-width="1.5"/>
+<text x="85" y="202.75" font-size="13" fill="#191919" text-anchor="middle" font-weight="700">Support agent</text>
+<text x="85" y="221.575" font-size="11.5" fill="#5c5c5c" text-anchor="middle">MCP client</text>
+<path d="M151 208 L269 134" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#h-555555)"/>
+<rect x="270" y="76" width="180" height="116" rx="8" fill="#dcf5ef" stroke="#009a7c" stroke-width="1.5"/>
+<text x="360" y="113.312" font-size="14.5" fill="#191919" text-anchor="middle" font-weight="700">MCP gateway</text>
+<text x="360" y="133.062" font-size="12" fill="#5c5c5c" text-anchor="middle">login, allow-list, audit, rate</text>
+<text x="360" y="148.662" font-size="12" fill="#5c5c5c" text-anchor="middle">limits (optional, but wise in a</text>
+<text x="360" y="164.262" font-size="12" fill="#5c5c5c" text-anchor="middle">company)</text>
+<rect x="570" y="34" width="170" height="52" rx="8" fill="#fdeadf" stroke="#e0601f" stroke-width="1.5"/>
+<text x="655" y="54.75" font-size="13" fill="#191919" text-anchor="middle" font-weight="700">Kubernetes tools</text>
+<text x="655" y="73.575" font-size="11.5" fill="#5c5c5c" text-anchor="middle">read logs, list pods</text>
+<path d="M451 134 L569 60" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#h-555555)"/>
+<rect x="570" y="108" width="170" height="52" rx="8" fill="#fdeadf" stroke="#e0601f" stroke-width="1.5"/>
+<text x="655" y="128.75" font-size="13" fill="#191919" text-anchor="middle" font-weight="700">Ticket tools</text>
+<text x="655" y="147.575" font-size="11.5" fill="#5c5c5c" text-anchor="middle">search, create</text>
+<path d="M451 134 L569 134" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#h-555555)"/>
+<rect x="570" y="182" width="170" height="52" rx="8" fill="#fdeadf" stroke="#e0601f" stroke-width="1.5"/>
+<text x="655" y="202.75" font-size="13" fill="#191919" text-anchor="middle" font-weight="700">Database tools</text>
+<text x="655" y="221.575" font-size="11.5" fill="#5c5c5c" text-anchor="middle">read-only queries</text>
+<path d="M451 134 L569 208" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#h-555555)"/>
+<text x="380" y="270" font-size="13" fill="#191919" text-anchor="middle">Without a standard: 3 clients x 3 tools = 9 integrations. With MCP: 3 + 3 = 6.</text>
+<text x="380" y="289" font-size="12" fill="#5c5c5c" text-anchor="middle">Each request is complete by itself (since 2026-07-28), so normal load balancing works.</text>
+</svg>
