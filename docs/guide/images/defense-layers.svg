@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 270" width="760" height="270" role="img" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif">
+<title>Defense in layers: each layer stops part of the attacks</title>
+<defs><marker id="h-555555" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#555555"/></marker></defs>
+<rect width="760" height="270" rx="10" fill="#ffffff"/>
+<rect x="14" y="50" width="112" height="116" rx="8" fill="#f2f2f2" stroke="#8a8a8a" stroke-width="1.5"/>
+<text x="70" y="87.15" font-size="14" fill="#191919" text-anchor="middle" font-weight="700">Input</text>
+<text x="70" y="106.75" font-size="12" fill="#5c5c5c" text-anchor="middle">filters, size limits,</text>
+<text x="70" y="122.35" font-size="12" fill="#5c5c5c" text-anchor="middle">mark untrusted</text>
+<text x="70" y="137.95" font-size="12" fill="#5c5c5c" text-anchor="middle">text</text>
+<path d="M127 108 L137 108" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#h-555555)"/>
+<rect x="138" y="50" width="112" height="116" rx="8" fill="#f2f2f2" stroke="#8a8a8a" stroke-width="1.5"/>
+<text x="194" y="87.15" font-size="14" fill="#191919" text-anchor="middle" font-weight="700">Model</text>
+<text x="194" y="106.75" font-size="12" fill="#5c5c5c" text-anchor="middle">clear system</text>
+<text x="194" y="122.35" font-size="12" fill="#5c5c5c" text-anchor="middle">prompt, trained</text>
+<text x="194" y="137.95" font-size="12" fill="#5c5c5c" text-anchor="middle">resistance</text>
+<path d="M251 108 L261 108" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#h-555555)"/>
+<rect x="262" y="50" width="112" height="116" rx="8" fill="#dcf5ef" stroke="#009a7c" stroke-width="1.5"/>
+<text x="318" y="87.15" font-size="14" fill="#191919" text-anchor="middle" font-weight="700">Tools</text>
+<text x="318" y="106.75" font-size="12" fill="#5c5c5c" text-anchor="middle">few tools, small</text>
+<text x="318" y="122.35" font-size="12" fill="#5c5c5c" text-anchor="middle">permissions,</text>
+<text x="318" y="137.95" font-size="12" fill="#5c5c5c" text-anchor="middle">typed arguments</text>
+<path d="M375 108 L385 108" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#h-555555)"/>
+<rect x="386" y="50" width="112" height="116" rx="8" fill="#dcf5ef" stroke="#009a7c" stroke-width="1.5"/>
+<text x="442" y="94.95" font-size="14" fill="#191919" text-anchor="middle" font-weight="700">Approval</text>
+<text x="442" y="114.55" font-size="12" fill="#5c5c5c" text-anchor="middle">a person confirms</text>
+<text x="442" y="130.15" font-size="12" fill="#5c5c5c" text-anchor="middle">risky actions</text>
+<path d="M499 108 L509 108" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#h-555555)"/>
+<rect x="510" y="50" width="112" height="116" rx="8" fill="#dcf5ef" stroke="#009a7c" stroke-width="1.5"/>
+<text x="566" y="87.15" font-size="14" fill="#191919" text-anchor="middle" font-weight="700">Sandbox</text>
+<text x="566" y="106.75" font-size="12" fill="#5c5c5c" text-anchor="middle">no secrets,</text>
+<text x="566" y="122.35" font-size="12" fill="#5c5c5c" text-anchor="middle">network blocked</text>
+<text x="566" y="137.95" font-size="12" fill="#5c5c5c" text-anchor="middle">by default</text>
+<path d="M623 108 L633 108" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#h-555555)"/>
+<rect x="634" y="50" width="112" height="116" rx="8" fill="#f2f2f2" stroke="#8a8a8a" stroke-width="1.5"/>
+<text x="690" y="87.15" font-size="14" fill="#191919" text-anchor="middle" font-weight="700">Output</text>
+<text x="690" y="106.75" font-size="12" fill="#5c5c5c" text-anchor="middle">check links,</text>
+<text x="690" y="122.35" font-size="12" fill="#5c5c5c" text-anchor="middle">commands,</text>
+<text x="690" y="137.95" font-size="12" fill="#5c5c5c" text-anchor="middle">private data</text>
+<text x="20" y="30" font-size="14.5" fill="#191919" text-anchor="start" font-weight="700">Assume the model will be fooled. Limit what happens next.</text>
+<rect x="200" y="190" width="14" height="14" rx="2" fill="#dcf5ef" stroke="#009a7c" stroke-width="1.5"/>
+<text x="220" y="202" font-size="12.5" fill="#191919" text-anchor="start">hard limits: work even if the model is fooled</text>
+<rect x="200" y="214" width="14" height="14" rx="2" fill="#f2f2f2" stroke="#8a8a8a" stroke-width="1.5"/>
+<text x="220" y="226" font-size="12.5" fill="#191919" text-anchor="start">soft limits: lower the risk, but can be passed</text>
+<text x="380" y="256" font-size="12.5" fill="#5c5c5c" text-anchor="middle">Put your effort in the hard limits first.</text>
+</svg>

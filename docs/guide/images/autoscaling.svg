@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" width="760" height="250" role="img" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif">
+<title>Autoscaling loop: vLLM metrics go to Prometheus, KEDA reads them and changes the replica count</title>
+<defs><marker id="h-555555" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#555555"/></marker></defs>
+<rect width="760" height="250" rx="10" fill="#ffffff"/>
+<rect x="20" y="40" width="160" height="70" rx="8" fill="#e3eefb" stroke="#257de0" stroke-width="1.5"/>
+<text x="100" y="61.95" font-size="14" fill="#191919" text-anchor="middle" font-weight="700">vLLM replicas</text>
+<text x="100" y="81.55" font-size="12" fill="#5c5c5c" text-anchor="middle">queue length, cache</text>
+<text x="100" y="97.15" font-size="12" fill="#5c5c5c" text-anchor="middle">usage</text>
+<rect x="300" y="40" width="160" height="70" rx="8" fill="#e9e4fb" stroke="#6a4ce2" stroke-width="1.5"/>
+<text x="380" y="69.75" font-size="14" fill="#191919" text-anchor="middle" font-weight="700">Prometheus</text>
+<text x="380" y="89.35" font-size="12" fill="#5c5c5c" text-anchor="middle">stores metrics</text>
+<rect x="580" y="40" width="160" height="70" rx="8" fill="#dcf5ef" stroke="#009a7c" stroke-width="1.5"/>
+<text x="660" y="69.75" font-size="14" fill="#191919" text-anchor="middle" font-weight="700">KEDA / HPA</text>
+<text x="660" y="89.35" font-size="12" fill="#5c5c5c" text-anchor="middle">compares with target</text>
+<path d="M181 75 L299 75" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#h-555555)"/>
+<rect x="218.94" y="66.5" width="42.12" height="17" rx="3" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<text x="240" y="79.26" font-size="12" fill="#5c5c5c" text-anchor="middle">scrape</text>
+<path d="M461 75 L579 75" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#h-555555)"/>
+<rect x="501.94" y="66.5" width="36.12" height="17" rx="3" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<text x="520" y="79.26" font-size="12" fill="#5c5c5c" text-anchor="middle">query</text>
+<path d="M660 111 L660 146 L100 146 L100 112" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#h-555555)"/>
+<rect x="310.7" y="136.875" width="138.6" height="18.25" rx="3" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<text x="380" y="150.615" font-size="13" fill="#5c5c5c" text-anchor="middle">add or remove replicas</text>
+<rect x="20" y="180" width="350" height="54" rx="8" fill="#ddf1e0" stroke="#008a17" stroke-width="1.5"/>
+<text x="195" y="201.262" font-size="13.5" fill="#191919" text-anchor="middle" font-weight="700">Good signals</text>
+<text x="195" y="221.188" font-size="12.5" fill="#5c5c5c" text-anchor="middle">waiting requests, KV cache usage, TTFT</text>
+<rect x="390" y="180" width="350" height="54" rx="8" fill="#fce3e3" stroke="#d93a3b" stroke-width="1.5"/>
+<text x="565" y="201.262" font-size="13.5" fill="#191919" text-anchor="middle" font-weight="700">Bad signals</text>
+<text x="565" y="221.188" font-size="12.5" fill="#5c5c5c" text-anchor="middle">CPU usage, or GPU utilization alone</text>
+</svg>

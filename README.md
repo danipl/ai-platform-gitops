@@ -50,4 +50,5 @@ To avoid premature tool lock-in, no specific GitOps controllers, templating engi
 ### Repository Separation
 - **Platform Implementation:** Declarative Helm charts, ArgoCD definitions, Kubernetes manifests, and overlays representing production-ready solutions (local environments exist only as disposable testbeds and do not drive architectural ADRs).
 - **[docs/adr/](docs/adr/README.md):** Production Architecture Decision Records (index, rationale, trade-offs, and consequences).
+- **[docs/guide/](docs/guide/README.md):** Step-by-step learning guide for AI platform engineering, from GPUs to agents. Also available as a [PDF](docs/guide/ai-platform-engineering-guide.pdf).
 - **[docs/sessions/](docs/sessions/README.md):** Post-session recaps of delivered configurations and decisions for ongoing reference and learning.

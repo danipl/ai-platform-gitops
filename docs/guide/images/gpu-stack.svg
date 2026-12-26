@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" width="760" height="330" role="img" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif">
+<title>The software between a Pod and a GPU on a Kubernetes node</title>
+<defs><marker id="h-555555" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#555555"/></marker></defs>
+<rect width="760" height="330" rx="10" fill="#ffffff"/>
+<rect x="20" y="14" width="440" height="300" rx="10" fill="#fcfcfc" stroke="#8a8a8a" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="32" y="33" font-size="12.5" fill="#191919" text-anchor="start" font-weight="700">GPU node</text>
+<rect x="40" y="44" width="400" height="44" rx="8" fill="#e3eefb" stroke="#257de0" stroke-width="1.5"/>
+<text x="240" y="60.75" font-size="13" fill="#191919" text-anchor="middle" font-weight="700">Pod with vLLM</text>
+<text x="240" y="79.575" font-size="11.5" fill="#5c5c5c" text-anchor="middle">asks for nvidia.com/gpu: 1</text>
+<rect x="40" y="96" width="400" height="44" rx="8" fill="#dcf5ef" stroke="#009a7c" stroke-width="1.5"/>
+<text x="240" y="112.75" font-size="13" fill="#191919" text-anchor="middle" font-weight="700">Container toolkit</text>
+<text x="240" y="131.575" font-size="11.5" fill="#5c5c5c" text-anchor="middle">puts the GPU device inside the container</text>
+<rect x="40" y="148" width="400" height="44" rx="8" fill="#dcf5ef" stroke="#009a7c" stroke-width="1.5"/>
+<text x="240" y="164.75" font-size="13" fill="#191919" text-anchor="middle" font-weight="700">Device plugin or DRA driver</text>
+<text x="240" y="183.575" font-size="11.5" fill="#5c5c5c" text-anchor="middle">tells Kubernetes which GPUs exist</text>
+<rect x="40" y="200" width="400" height="44" rx="8" fill="#f2f2f2" stroke="#8a8a8a" stroke-width="1.5"/>
+<text x="240" y="216.75" font-size="13" fill="#191919" text-anchor="middle" font-weight="700">NVIDIA driver</text>
+<text x="240" y="235.575" font-size="11.5" fill="#5c5c5c" text-anchor="middle">kernel module that talks to the GPU</text>
+<rect x="40" y="252" width="400" height="44" rx="8" fill="#f2f2f2" stroke="#8a8a8a" stroke-width="1.5"/>
+<text x="240" y="278.225" font-size="13" fill="#191919" text-anchor="middle" font-weight="700">GPU hardware</text>
+<rect x="500" y="44" width="240" height="76" rx="8" fill="#e9e4fb" stroke="#6a4ce2" stroke-width="1.5"/>
+<text x="620" y="68.3" font-size="14" fill="#191919" text-anchor="middle" font-weight="700">GPU Operator</text>
+<text x="620" y="88.375" font-size="12.5" fill="#5c5c5c" text-anchor="middle">installs and updates all the middle</text>
+<text x="620" y="104.625" font-size="12.5" fill="#5c5c5c" text-anchor="middle">layers for you</text>
+<rect x="500" y="138" width="240" height="60" rx="8" fill="#e9e4fb" stroke="#6a4ce2" stroke-width="1.5"/>
+<text x="620" y="162.425" font-size="14" fill="#191919" text-anchor="middle" font-weight="700">DCGM exporter</text>
+<text x="620" y="182.5" font-size="12.5" fill="#5c5c5c" text-anchor="middle">sends GPU metrics to Prometheus</text>
+<rect x="500" y="216" width="240" height="80" rx="8" fill="#fdf1d6" stroke="#c98a00" stroke-width="1.5"/>
+<text x="620" y="242.3" font-size="14" fill="#191919" text-anchor="middle" font-weight="700">Scheduler</text>
+<text x="620" y="262.375" font-size="12.5" fill="#5c5c5c" text-anchor="middle">places the Pod on a node that still has a</text>
+<text x="620" y="278.625" font-size="12.5" fill="#5c5c5c" text-anchor="middle">free GPU</text>
+<path d="M499 82 L461 82" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#h-555555)"/>
+<path d="M499 168 L461 168" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#h-555555)"/>
+<path d="M499 256 L461 256" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#h-555555)"/>
+</svg>

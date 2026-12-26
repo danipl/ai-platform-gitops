@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" width="760" height="250" role="img" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif">
+<title>The eight steps of one chat request through the platform</title>
+<defs><marker id="h-555555" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#555555"/></marker></defs>
+<rect width="760" height="250" rx="10" fill="#ffffff"/>
+<rect x="20" y="24" width="162" height="72" rx="8" fill="#f2f2f2" stroke="#8a8a8a" stroke-width="1.5"/>
+<text x="101" y="54.75" font-size="14" fill="#191919" text-anchor="middle" font-weight="700">1 Client</text>
+<text x="101" y="74.35" font-size="12" fill="#5c5c5c" text-anchor="middle">sends prompt</text>
+<path d="M183 60 L205 60" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#h-555555)"/>
+<rect x="206" y="24" width="162" height="72" rx="8" fill="#dcf5ef" stroke="#009a7c" stroke-width="1.5"/>
+<text x="287" y="54.75" font-size="14" fill="#191919" text-anchor="middle" font-weight="700">2 Gateway</text>
+<text x="287" y="74.35" font-size="12" fill="#5c5c5c" text-anchor="middle">checks key and quota</text>
+<path d="M369 60 L391 60" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#h-555555)"/>
+<rect x="392" y="24" width="162" height="72" rx="8" fill="#dcf5ef" stroke="#009a7c" stroke-width="1.5"/>
+<text x="473" y="54.75" font-size="14" fill="#191919" text-anchor="middle" font-weight="700">3 Router</text>
+<text x="473" y="74.35" font-size="12" fill="#5c5c5c" text-anchor="middle">picks model and replica</text>
+<path d="M555 60 L577 60" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#h-555555)"/>
+<rect x="578" y="24" width="162" height="72" rx="8" fill="#fdeadf" stroke="#e0601f" stroke-width="1.5"/>
+<text x="659" y="54.75" font-size="14" fill="#191919" text-anchor="middle" font-weight="700">4 Queue</text>
+<text x="659" y="74.35" font-size="12" fill="#5c5c5c" text-anchor="middle">waits for a free slot</text>
+<rect x="20" y="142" width="162" height="72" rx="8" fill="#e9e4fb" stroke="#6a4ce2" stroke-width="1.5"/>
+<text x="101" y="172.75" font-size="14" fill="#191919" text-anchor="middle" font-weight="700">8 Record</text>
+<text x="101" y="192.35" font-size="12" fill="#5c5c5c" text-anchor="middle">tokens, cost, trace</text>
+<rect x="206" y="142" width="162" height="72" rx="8" fill="#e3eefb" stroke="#257de0" stroke-width="1.5"/>
+<text x="287" y="172.75" font-size="14" fill="#191919" text-anchor="middle" font-weight="700">7 Stream</text>
+<text x="287" y="192.35" font-size="12" fill="#5c5c5c" text-anchor="middle">tokens go back live</text>
+<path d="M205 178 L183 178" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#h-555555)"/>
+<rect x="392" y="142" width="162" height="72" rx="8" fill="#e3eefb" stroke="#257de0" stroke-width="1.5"/>
+<text x="473" y="172.75" font-size="14" fill="#191919" text-anchor="middle" font-weight="700">6 Decode</text>
+<text x="473" y="192.35" font-size="12" fill="#5c5c5c" text-anchor="middle">one token per step</text>
+<path d="M391 178 L369 178" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#h-555555)"/>
+<rect x="578" y="142" width="162" height="72" rx="8" fill="#e3eefb" stroke="#257de0" stroke-width="1.5"/>
+<text x="659" y="172.75" font-size="14" fill="#191919" text-anchor="middle" font-weight="700">5 Prefill</text>
+<text x="659" y="192.35" font-size="12" fill="#5c5c5c" text-anchor="middle">reads whole prompt</text>
+<path d="M577 178 L555 178" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#h-555555)"/>
+<path d="M659 97 L659 141" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#h-555555)"/>
+<text x="380" y="238" font-size="12.5" fill="#5c5c5c" text-anchor="middle">Steps 4 to 6 happen on the GPU server. Users feel the time from step 1 to the first token of step 7.</text>
+</svg>

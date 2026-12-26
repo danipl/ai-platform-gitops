@@ -13,6 +13,7 @@ Read only the context relevant to the active task before proposing or making cha
 | Local cluster lifecycle and repo tasks | `Makefile` (with `local/k3d-config.yaml`) |
 | Introducing, evaluating, or changing a tool/component | `docs/adr/` (existing ADRs and index, once created) |
 | Learning a platform concept (plain-English notes) | `docs/concepts/` (e.g., `cni-and-ebpf.md`) |
+| Learning or explaining AI platform topics, or editing the guide | `docs/guide/README.md` (rebuild the PDF with `scripts/guide/build.py`) |
 | Modifying a specific platform domain or manifest | Nearest domain `README.md` or local `AGENTS.md` (if present) |
 | Architectural or structural changes | All affected ADRs and root/domain documentation |
 

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 270" width="760" height="270" role="img" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif">
+<title>Three kinds of evaluation: code checks, model judges and humans</title>
+<defs></defs>
+<rect width="760" height="270" rx="10" fill="#ffffff"/>
+<rect x="175" y="24" width="230" height="62" rx="8" fill="#fdeadf" stroke="#e0601f" stroke-width="1.5"/>
+<text x="290" y="49.75" font-size="14" fill="#191919" text-anchor="middle" font-weight="700">Human review</text>
+<text x="290" y="69.35" font-size="12" fill="#5c5c5c" text-anchor="middle">slow, expensive, the real truth</text>
+<text x="566" y="60" font-size="13" fill="#191919" text-anchor="start">weekly, small sample</text>
+<rect x="105" y="96" width="370" height="62" rx="8" fill="#e3eefb" stroke="#257de0" stroke-width="1.5"/>
+<text x="290" y="121.75" font-size="14" fill="#191919" text-anchor="middle" font-weight="700">LLM as a judge</text>
+<text x="290" y="141.35" font-size="12" fill="#5c5c5c" text-anchor="middle">good for tone, facts, completeness</text>
+<text x="566" y="132" font-size="13" fill="#191919" text-anchor="start">every pull request</text>
+<rect x="30" y="168" width="520" height="62" rx="8" fill="#dcf5ef" stroke="#009a7c" stroke-width="1.5"/>
+<text x="290" y="193.75" font-size="14" fill="#191919" text-anchor="middle" font-weight="700">Code checks</text>
+<text x="290" y="213.35" font-size="12" fill="#5c5c5c" text-anchor="middle">valid JSON? right tool? contains the number?</text>
+<text x="566" y="204" font-size="13" fill="#191919" text-anchor="start">every commit, every answer</text>
+<text x="380" y="258" font-size="12.5" fill="#5c5c5c" text-anchor="middle">Start at the bottom. Use humans to check that the judge agrees with them.</text>
+</svg>

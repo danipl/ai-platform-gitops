@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 370" width="760" height="370" role="img" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif">
+<title>RAG has an offline indexing pipeline and an online question pipeline</title>
+<defs><marker id="h-009a7c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#009a7c"/></marker><marker id="h-555555" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#555555"/></marker></defs>
+<rect width="760" height="370" rx="10" fill="#ffffff"/>
+<rect x="14" y="14" width="732" height="138" rx="10" fill="#fcfcfc" stroke="#e0601f" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="26" y="33" font-size="12.5" fill="#191919" text-anchor="start" font-weight="700">Offline: prepare the knowledge (runs when documents change)</text>
+<rect x="28" y="50" width="126" height="76" rx="8" fill="#fdeadf" stroke="#e0601f" stroke-width="1.5"/>
+<text x="91" y="82.75" font-size="14" fill="#191919" text-anchor="middle" font-weight="700">Sources</text>
+<text x="91" y="102.35" font-size="12" fill="#5c5c5c" text-anchor="middle">wiki, Git, PDF</text>
+<path d="M155 88 L171 88" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#h-555555)"/>
+<rect x="172" y="50" width="126" height="76" rx="8" fill="#fdeadf" stroke="#e0601f" stroke-width="1.5"/>
+<text x="235" y="82.75" font-size="14" fill="#191919" text-anchor="middle" font-weight="700">Clean</text>
+<text x="235" y="102.35" font-size="12" fill="#5c5c5c" text-anchor="middle">parse, remove junk</text>
+<path d="M299 88 L315 88" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#h-555555)"/>
+<rect x="316" y="50" width="126" height="76" rx="8" fill="#fdeadf" stroke="#e0601f" stroke-width="1.5"/>
+<text x="379" y="82.75" font-size="14" fill="#191919" text-anchor="middle" font-weight="700">Chunk</text>
+<text x="379" y="102.35" font-size="12" fill="#5c5c5c" text-anchor="middle">split in pieces</text>
+<path d="M443 88 L459 88" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#h-555555)"/>
+<rect x="460" y="50" width="126" height="76" rx="8" fill="#fdeadf" stroke="#e0601f" stroke-width="1.5"/>
+<text x="523" y="82.75" font-size="14" fill="#191919" text-anchor="middle" font-weight="700">Embed</text>
+<text x="523" y="102.35" font-size="12" fill="#5c5c5c" text-anchor="middle">text to vector</text>
+<path d="M587 88 L603 88" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#h-555555)"/>
+<rect x="604" y="50" width="126" height="76" rx="8" fill="#fdeadf" stroke="#e0601f" stroke-width="1.5"/>
+<text x="667" y="74.95" font-size="14" fill="#191919" text-anchor="middle" font-weight="700">Store</text>
+<text x="667" y="94.55" font-size="12" fill="#5c5c5c" text-anchor="middle">vectors + access</text>
+<text x="667" y="110.15" font-size="12" fill="#5c5c5c" text-anchor="middle">tags</text>
+<rect x="14" y="186" width="732" height="150" rx="10" fill="#fcfcfc" stroke="#257de0" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="26" y="205" font-size="12.5" fill="#191919" text-anchor="start" font-weight="700">Online: answer a question</text>
+<text x="734" y="205" font-size="12.5" fill="#5c5c5c" text-anchor="end">runs for every request</text>
+<rect x="28" y="226" width="126" height="84" rx="8" fill="#f2f2f2" stroke="#8a8a8a" stroke-width="1.5"/>
+<text x="91" y="262.75" font-size="14" fill="#191919" text-anchor="middle" font-weight="700">Question</text>
+<text x="91" y="282.35" font-size="12" fill="#5c5c5c" text-anchor="middle">rewrite if unclear</text>
+<path d="M155 268 L171 268" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#h-555555)"/>
+<rect x="172" y="226" width="126" height="84" rx="8" fill="#e3eefb" stroke="#257de0" stroke-width="1.5"/>
+<text x="235" y="254.95" font-size="14" fill="#191919" text-anchor="middle" font-weight="700">Search</text>
+<text x="235" y="274.55" font-size="12" fill="#5c5c5c" text-anchor="middle">vector + keyword,</text>
+<text x="235" y="290.15" font-size="12" fill="#5c5c5c" text-anchor="middle">top 50</text>
+<path d="M299 268 L315 268" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#h-555555)"/>
+<rect x="316" y="226" width="126" height="84" rx="8" fill="#e3eefb" stroke="#257de0" stroke-width="1.5"/>
+<text x="379" y="262.75" font-size="14" fill="#191919" text-anchor="middle" font-weight="700">Rerank</text>
+<text x="379" y="282.35" font-size="12" fill="#5c5c5c" text-anchor="middle">keep the best 5</text>
+<path d="M443 268 L459 268" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#h-555555)"/>
+<rect x="460" y="226" width="126" height="84" rx="8" fill="#e3eefb" stroke="#257de0" stroke-width="1.5"/>
+<text x="523" y="262.75" font-size="14" fill="#191919" text-anchor="middle" font-weight="700">Prompt</text>
+<text x="523" y="282.35" font-size="12" fill="#5c5c5c" text-anchor="middle">question + 5 chunks</text>
+<path d="M587 268 L603 268" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#h-555555)"/>
+<rect x="604" y="226" width="126" height="84" rx="8" fill="#ddf1e0" stroke="#008a17" stroke-width="1.5"/>
+<text x="667" y="262.75" font-size="14" fill="#191919" text-anchor="middle" font-weight="700">Answer</text>
+<text x="667" y="282.35" font-size="12" fill="#5c5c5c" text-anchor="middle">with sources</text>
+<path d="M667 127 L667 168 L235 168 L235 225" fill="none" stroke="#009a7c" stroke-width="1.8" marker-end="url(#h-009a7c)"/>
+<text x="380" y="358" font-size="12.5" fill="#5c5c5c" text-anchor="middle">Bad answers usually start in the offline part. Fix the data before you change the model.</text>
+</svg>

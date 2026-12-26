@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 280" width="760" height="280" role="img" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif">
+<title>Prefill and decode on separate GPU pools with the KV cache sent between them</title>
+<defs><marker id="h-009a7c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#009a7c"/></marker><marker id="h-555555" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#555555"/></marker></defs>
+<rect width="760" height="280" rx="10" fill="#ffffff"/>
+<rect x="20" y="100" width="110" height="64" rx="8" fill="#f2f2f2" stroke="#8a8a8a" stroke-width="1.5"/>
+<text x="75" y="136.55" font-size="14" fill="#191919" text-anchor="middle" font-weight="700">Router</text>
+<rect x="180" y="30" width="210" height="204" rx="10" fill="#fcfcfc" stroke="#e0601f" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="192" y="49" font-size="12.5" fill="#191919" text-anchor="start" font-weight="700">Prefill pool</text>
+<rect x="530" y="30" width="210" height="204" rx="10" fill="#fcfcfc" stroke="#257de0" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="542" y="49" font-size="12.5" fill="#191919" text-anchor="start" font-weight="700">Decode pool</text>
+<rect x="196" y="60" width="178" height="70" rx="8" fill="#fdeadf" stroke="#e0601f" stroke-width="1.5"/>
+<text x="285" y="81.7875" font-size="13.5" fill="#191919" text-anchor="middle" font-weight="700">Prefill GPU 1</text>
+<text x="285" y="101.238" font-size="12" fill="#5c5c5c" text-anchor="middle">reads long prompts, needs</text>
+<text x="285" y="116.838" font-size="12" fill="#5c5c5c" text-anchor="middle">compute</text>
+<rect x="546" y="60" width="178" height="70" rx="8" fill="#e3eefb" stroke="#257de0" stroke-width="1.5"/>
+<text x="635" y="81.7875" font-size="13.5" fill="#191919" text-anchor="middle" font-weight="700">Decode GPU 1</text>
+<text x="635" y="101.238" font-size="12" fill="#5c5c5c" text-anchor="middle">writes tokens, needs memory</text>
+<text x="635" y="116.838" font-size="12" fill="#5c5c5c" text-anchor="middle">speed</text>
+<rect x="196" y="144" width="178" height="70" rx="8" fill="#fdeadf" stroke="#e0601f" stroke-width="1.5"/>
+<text x="285" y="165.787" font-size="13.5" fill="#191919" text-anchor="middle" font-weight="700">Prefill GPU 2</text>
+<text x="285" y="185.238" font-size="12" fill="#5c5c5c" text-anchor="middle">reads long prompts, needs</text>
+<text x="285" y="200.838" font-size="12" fill="#5c5c5c" text-anchor="middle">compute</text>
+<rect x="546" y="144" width="178" height="70" rx="8" fill="#e3eefb" stroke="#257de0" stroke-width="1.5"/>
+<text x="635" y="165.787" font-size="13.5" fill="#191919" text-anchor="middle" font-weight="700">Decode GPU 2</text>
+<text x="635" y="185.238" font-size="12" fill="#5c5c5c" text-anchor="middle">writes tokens, needs memory</text>
+<text x="635" y="200.838" font-size="12" fill="#5c5c5c" text-anchor="middle">speed</text>
+<path d="M131 132 L179 132" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#h-555555)"/>
+<path d="M391 132 L529 132" fill="none" stroke="#009a7c" stroke-width="1.8" marker-end="url(#h-009a7c)"/>
+<rect x="416.44" y="88" width="87.12" height="32" rx="3" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<text x="460" y="100.76" font-size="12" fill="#5c5c5c" text-anchor="middle">send KV cache</text>
+<text x="460" y="115.76" font-size="12" fill="#5c5c5c" text-anchor="middle">(fast network)</text>
+<text x="380" y="262" font-size="13" fill="#5c5c5c" text-anchor="middle">Each pool scales alone. A long prompt no longer freezes the answers of other users.</text>
+</svg>

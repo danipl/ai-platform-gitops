@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 350" width="760" height="350" role="img" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif">
+<title>The AI gateway checks each request and routes it to a self-hosted model or an external provider</title>
+<defs><marker id="h-555555" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#555555"/></marker></defs>
+<rect width="760" height="350" rx="10" fill="#ffffff"/>
+<rect x="14" y="62" width="112" height="48" rx="8" fill="#f2f2f2" stroke="#8a8a8a" stroke-width="1.5"/>
+<text x="70" y="90.225" font-size="13" fill="#191919" text-anchor="middle" font-weight="700">OpenCode</text>
+<path d="M127 86 L169 162" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#h-555555)"/>
+<rect x="14" y="138" width="112" height="48" rx="8" fill="#f2f2f2" stroke="#8a8a8a" stroke-width="1.5"/>
+<text x="70" y="166.225" font-size="13" fill="#191919" text-anchor="middle" font-weight="700">Pi agent</text>
+<path d="M127 162 L169 162" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#h-555555)"/>
+<rect x="14" y="214" width="112" height="48" rx="8" fill="#f2f2f2" stroke="#8a8a8a" stroke-width="1.5"/>
+<text x="70" y="242.225" font-size="13" fill="#191919" text-anchor="middle" font-weight="700">Internal app</text>
+<path d="M127 238 L169 162" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#h-555555)"/>
+<rect x="170" y="24" width="330" height="290" rx="10" fill="#fcfcfc" stroke="#009a7c" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="182" y="43" font-size="12.5" fill="#191919" text-anchor="start" font-weight="700">AI gateway: one URL, one API format</text>
+<rect x="186" y="52" width="298" height="30" rx="5" fill="#dcf5ef" stroke="#009a7c" stroke-width="1.5"/>
+<text x="335" y="71.0625" font-size="12.5" fill="#191919" text-anchor="middle" font-weight="700">1 Who are you? (key or token)</text>
+<rect x="186" y="88" width="298" height="30" rx="5" fill="#dcf5ef" stroke="#009a7c" stroke-width="1.5"/>
+<text x="335" y="107.062" font-size="12.5" fill="#191919" text-anchor="middle" font-weight="700">2 May you use this model?</text>
+<rect x="186" y="124" width="298" height="30" rx="5" fill="#dcf5ef" stroke="#009a7c" stroke-width="1.5"/>
+<text x="335" y="143.062" font-size="12.5" fill="#191919" text-anchor="middle" font-weight="700">3 Quota and rate limit left?</text>
+<rect x="186" y="160" width="298" height="30" rx="5" fill="#dcf5ef" stroke="#009a7c" stroke-width="1.5"/>
+<text x="335" y="179.062" font-size="12.5" fill="#191919" text-anchor="middle" font-weight="700">4 Guardrails on the input</text>
+<rect x="186" y="196" width="298" height="30" rx="5" fill="#e3eefb" stroke="#257de0" stroke-width="1.5"/>
+<text x="335" y="215.062" font-size="12.5" fill="#191919" text-anchor="middle" font-weight="700">5 Choose a model and a backend</text>
+<rect x="186" y="232" width="298" height="30" rx="5" fill="#e3eefb" stroke="#257de0" stroke-width="1.5"/>
+<text x="335" y="251.062" font-size="12.5" fill="#191919" text-anchor="middle" font-weight="700">6 Retry or fall back on errors</text>
+<rect x="186" y="268" width="298" height="30" rx="5" fill="#e9e4fb" stroke="#6a4ce2" stroke-width="1.5"/>
+<text x="335" y="287.062" font-size="12.5" fill="#191919" text-anchor="middle" font-weight="700">7 Record tokens, cost and trace</text>
+<rect x="580" y="48" width="166" height="62" rx="8" fill="#e3eefb" stroke="#257de0" stroke-width="1.5"/>
+<text x="663" y="73.5875" font-size="13.5" fill="#191919" text-anchor="middle" font-weight="700">Own vLLM pool</text>
+<text x="663" y="93.0375" font-size="12" fill="#5c5c5c" text-anchor="middle">private data, fixed cost</text>
+<rect x="580" y="140" width="166" height="62" rx="8" fill="#fdeadf" stroke="#e0601f" stroke-width="1.5"/>
+<text x="663" y="165.587" font-size="13.5" fill="#191919" text-anchor="middle" font-weight="700">Provider A</text>
+<text x="663" y="185.037" font-size="12" fill="#5c5c5c" text-anchor="middle">strong model, pay per token</text>
+<rect x="580" y="232" width="166" height="62" rx="8" fill="#fdeadf" stroke="#e0601f" stroke-width="1.5"/>
+<text x="663" y="257.587" font-size="13.5" fill="#191919" text-anchor="middle" font-weight="700">Provider B</text>
+<text x="663" y="277.037" font-size="12" fill="#5c5c5c" text-anchor="middle">fallback</text>
+<path d="M501 150 L579 79" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#h-555555)"/>
+<path d="M501 168 L579 171" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#h-555555)"/>
+<path d="M501 190 L579 262" fill="none" stroke="#555555" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#h-555555)"/>
+<text x="380" y="338" font-size="12.5" fill="#5c5c5c" text-anchor="middle">Clients never see provider keys. You can change the backend without changing any client.</text>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 220" width="760" height="220" role="img" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif">
+<title>Training timeline with checkpoints and one failure; only the work since the last checkpoint is lost</title>
+<defs><marker id="h-d93a3b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d93a3b"/></marker></defs>
+<rect width="760" height="220" rx="10" fill="#ffffff"/>
+<line x1="40" y1="90" x2="730" y2="90" stroke="#8a8a8a" stroke-width="3"/>
+<circle cx="60" cy="90" r="8" fill="#008a17" stroke="#fff" stroke-width="2"/>
+<text x="60" y="68" font-size="12.5" fill="#5c5c5c" text-anchor="middle">save 1</text>
+<circle cx="200" cy="90" r="8" fill="#008a17" stroke="#fff" stroke-width="2"/>
+<text x="200" y="68" font-size="12.5" fill="#5c5c5c" text-anchor="middle">save 2</text>
+<circle cx="340" cy="90" r="8" fill="#008a17" stroke="#fff" stroke-width="2"/>
+<text x="340" y="68" font-size="12.5" fill="#5c5c5c" text-anchor="middle">save 3</text>
+<circle cx="480" cy="90" r="8" fill="#008a17" stroke="#fff" stroke-width="2"/>
+<text x="480" y="68" font-size="12.5" fill="#5c5c5c" text-anchor="middle">save 4</text>
+<circle cx="640" cy="90" r="8" fill="#008a17" stroke="#fff" stroke-width="2"/>
+<text x="640" y="68" font-size="12.5" fill="#5c5c5c" text-anchor="middle">save 5</text>
+<rect x="342" y="82" width="88" height="16" rx="0" fill="#fce3e3" stroke="#d93a3b" stroke-width="1.5"/>
+<text x="430" y="48" font-size="13" fill="#d93a3b" text-anchor="middle" font-weight="700">node dies</text>
+<path d="M430 54 L430 80" fill="none" stroke="#d93a3b" stroke-width="1.8" marker-end="url(#h-d93a3b)"/>
+<path d="M430 100 L430 132 L342 132 L342 101" fill="none" stroke="#d93a3b" stroke-width="1.8" marker-end="url(#h-d93a3b)"/>
+<rect x="352.16" y="123.5" width="67.68" height="17" rx="3" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<text x="386" y="136.26" font-size="12" fill="#5c5c5c" text-anchor="middle">load save 3</text>
+<text x="470" y="136" font-size="12.5" fill="#191919" text-anchor="start">lost work = time since the last save</text>
+<text x="380" y="178" font-size="13" fill="#191919" text-anchor="middle">Save too often: you waste time on saving. Save too rarely: you lose much work.</text>
+<text x="380" y="200" font-size="12.5" fill="#5c5c5c" text-anchor="middle">Good start: interval = square root of (2 x save time x mean time between failures)</text>
+</svg>

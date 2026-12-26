@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 270" width="760" height="270" role="img" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif">
+<title>A durable workflow saves each step, so a crash continues from the last saved step</title>
+<defs><marker id="h-555555" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#555555"/></marker><marker id="h-d93a3b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d93a3b"/></marker></defs>
+<rect width="760" height="270" rx="10" fill="#ffffff"/>
+<rect x="14" y="40" width="110" height="56" rx="8" fill="#ddf1e0" stroke="#008a17" stroke-width="1.5"/>
+<text x="69" y="72.225" font-size="13" fill="#191919" text-anchor="middle" font-weight="700">1 Plan</text>
+<path d="M125 68 L137 68" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#h-555555)"/>
+<path d="M69 97 L69 139" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#h-555555)"/>
+<rect x="138" y="40" width="110" height="56" rx="8" fill="#ddf1e0" stroke="#008a17" stroke-width="1.5"/>
+<text x="193" y="72.225" font-size="13" fill="#191919" text-anchor="middle" font-weight="700">2 Search</text>
+<path d="M249 68 L261 68" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#h-555555)"/>
+<path d="M193 97 L193 139" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#h-555555)"/>
+<rect x="262" y="40" width="110" height="56" rx="8" fill="#ddf1e0" stroke="#008a17" stroke-width="1.5"/>
+<text x="317" y="72.225" font-size="13" fill="#191919" text-anchor="middle" font-weight="700">3 Write code</text>
+<path d="M373 68 L385 68" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#h-555555)"/>
+<path d="M317 97 L317 139" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#h-555555)"/>
+<rect x="386" y="40" width="110" height="56" rx="8" fill="#fce3e3" stroke="#d93a3b" stroke-width="1.5"/>
+<text x="441" y="72.225" font-size="13" fill="#191919" text-anchor="middle" font-weight="700">4 Run tests</text>
+<path d="M497 68 L509 68" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#h-555555)"/>
+<rect x="510" y="40" width="110" height="56" rx="8" fill="#fdf1d6" stroke="#c98a00" stroke-width="1.5"/>
+<text x="565" y="72.225" font-size="13" fill="#191919" text-anchor="middle" font-weight="700">5 Approval</text>
+<path d="M621 68 L633 68" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#h-555555)"/>
+<rect x="634" y="40" width="110" height="56" rx="8" fill="#f2f2f2" stroke="#8a8a8a" stroke-width="1.5"/>
+<text x="689" y="72.225" font-size="13" fill="#191919" text-anchor="middle" font-weight="700">6 Open PR</text>
+<rect x="14" y="140" width="358" height="52" rx="8" fill="#e9e4fb" stroke="#6a4ce2" stroke-width="1.5"/>
+<text x="193" y="160.587" font-size="13.5" fill="#191919" text-anchor="middle" font-weight="700">Saved history (database)</text>
+<text x="193" y="180.037" font-size="12" fill="#5c5c5c" text-anchor="middle">result of every finished step</text>
+<path d="M373 166 L441 166 L441 98" fill="none" stroke="#d93a3b" stroke-width="1.8" marker-end="url(#h-d93a3b)"/>
+<rect x="433.507" y="157.188" width="252.986" height="17.625" rx="3" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<text x="560" y="170.438" font-size="12.5" fill="#5c5c5c" text-anchor="middle">worker crashed: load history, go on at step 4</text>
+<text x="565" y="26" font-size="12" fill="#5c5c5c" text-anchor="middle">a person says yes or no</text>
+<text x="380" y="228" font-size="13" fill="#191919" text-anchor="middle">Without this, a crash after 40 minutes means: pay for all steps again.</text>
+<text x="380" y="250" font-size="12.5" fill="#5c5c5c" text-anchor="middle">Steps can run twice, so every step with a side effect needs an idempotency key.</text>
+</svg>

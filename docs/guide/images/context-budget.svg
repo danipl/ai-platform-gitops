@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" width="760" height="250" role="img" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif">
+<title>How a 128k context window is spent in a long agent run, before and after compaction</title>
+<defs></defs>
+<rect width="760" height="250" rx="10" fill="#ffffff"/>
+<text x="20" y="26" font-size="14.5" fill="#191919" text-anchor="start" font-weight="700">One context window: 128,000 tokens (example)</text>
+<text x="110" y="70" font-size="13" fill="#191919" text-anchor="end" font-weight="700">Hour 1</text>
+<rect x="120" y="44" width="63.625" height="42" rx="4" fill="#e3eefb" stroke="#257de0" stroke-width="1.5"/>
+<text x="151.812" y="60.975" font-size="11.5" fill="#5c5c5c" text-anchor="middle">system +</text>
+<text x="151.812" y="75.925" font-size="11.5" fill="#5c5c5c" text-anchor="middle">tools</text>
+<rect x="185.625" y="44" width="73" height="42" rx="4" fill="#dcf5ef" stroke="#009a7c" stroke-width="1.5"/>
+<text x="222.125" y="68.45" font-size="11.5" fill="#5c5c5c" text-anchor="middle">chat</text>
+<rect x="260.625" y="44" width="457.375" height="42" rx="4" fill="#fff" stroke="#c9c9c9" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="490.312" y="70" font-size="12" fill="#5c5c5c" text-anchor="middle">free</text>
+<text x="110" y="126" font-size="13" fill="#191919" text-anchor="end" font-weight="700">Hour 3</text>
+<rect x="120" y="100" width="63.625" height="42" rx="4" fill="#e3eefb" stroke="#257de0" stroke-width="1.5"/>
+<text x="151.812" y="116.975" font-size="11.5" fill="#5c5c5c" text-anchor="middle">system +</text>
+<text x="151.812" y="131.925" font-size="11.5" fill="#5c5c5c" text-anchor="middle">tools</text>
+<rect x="185.625" y="100" width="419.875" height="42" rx="4" fill="#fdeadf" stroke="#e0601f" stroke-width="1.5"/>
+<text x="395.562" y="124.45" font-size="11.5" fill="#5c5c5c" text-anchor="middle">old tool results</text>
+<rect x="607.5" y="100" width="91.75" height="42" rx="4" fill="#dcf5ef" stroke="#009a7c" stroke-width="1.5"/>
+<text x="653.375" y="124.45" font-size="11.5" fill="#5c5c5c" text-anchor="middle">chat</text>
+<rect x="701.25" y="100" width="16.75" height="42" rx="4" fill="#fff" stroke="#c9c9c9" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="110" y="182" font-size="13" fill="#191919" text-anchor="end" font-weight="700">After cleanup</text>
+<rect x="120" y="156" width="63.625" height="42" rx="4" fill="#e3eefb" stroke="#257de0" stroke-width="1.5"/>
+<text x="151.812" y="172.975" font-size="11.5" fill="#5c5c5c" text-anchor="middle">system +</text>
+<text x="151.812" y="187.925" font-size="11.5" fill="#5c5c5c" text-anchor="middle">tools</text>
+<rect x="185.625" y="156" width="63.625" height="42" rx="4" fill="#e9e4fb" stroke="#6a4ce2" stroke-width="1.5"/>
+<text x="217.438" y="180.45" font-size="11.5" fill="#5c5c5c" text-anchor="middle">summary</text>
+<rect x="251.25" y="156" width="91.75" height="42" rx="4" fill="#dcf5ef" stroke="#009a7c" stroke-width="1.5"/>
+<text x="297.125" y="180.45" font-size="11.5" fill="#5c5c5c" text-anchor="middle">chat</text>
+<rect x="345" y="156" width="373" height="42" rx="4" fill="#fff" stroke="#c9c9c9" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="532.5" y="182" font-size="12" fill="#5c5c5c" text-anchor="middle">free again</text>
+<text x="380" y="236" font-size="12.5" fill="#5c5c5c" text-anchor="middle">Old tool output is the usual problem. Save it outside, keep a short summary and a link.</text>
+</svg>
