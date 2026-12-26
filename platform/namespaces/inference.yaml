@@ -1,0 +1,23 @@
+# Platform namespace scaffold: inference (per ADR-0001 and ADR-0002).
+# Allow rule for ingress from ai-gateway on the serving port will be added
+# once the ai-gateway and inference ADRs lock in ports and pod labels.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: inference
+  labels:
+    platform.ai/component: inference
+    app.kubernetes.io/managed-by: argocd
+    pod-security.kubernetes.io/enforce: baseline
+    pod-security.kubernetes.io/warn: restricted
+    pod-security.kubernetes.io/audit: restricted
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny-ingress
+  namespace: inference
+spec:
+  podSelector: {}
+  policyTypes:
+    - Ingress
