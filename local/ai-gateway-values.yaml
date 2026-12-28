@@ -14,7 +14,13 @@ resources:
   limits:
     memory: 1536Mi
 
+# Disable the PreSync migration Job in local k3d because db.deployStandalone=true
+# creates litellm-postgresql in the main Sync phase (PreSync would deadlock
+# waiting for a database that does not exist yet). The LiteLLM proxy runs
+# Prisma migrations itself on startup once Postgres is reachable.
+# Production keeps migrationJob.enabled=true with its external managed database.
 migrationJob:
+  enabled: false
   resources:
     requests:
       cpu: 50m
