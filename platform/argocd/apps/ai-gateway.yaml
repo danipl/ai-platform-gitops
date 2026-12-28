@@ -1,0 +1,35 @@
+# LiteLLM AI Gateway Application (per ADR-0003).
+# Multi-source: pinned upstream OCI Helm chart + base/local values from Git.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: ai-gateway
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "0"
+spec:
+  project: platform-core
+  sources:
+    - repoURL: ghcr.io/berriai
+      chart: litellm-helm
+      targetRevision: 1.110.4
+      helm:
+        releaseName: litellm
+        valueFiles:
+          - $values/platform/ai-gateway/values.yaml
+          # Local homelab sizing override (enables lightweight in-cluster Postgres/Redis);
+          # remove or replace with an environment overlay for real production clusters.
+          - $values/local/ai-gateway-values.yaml
+    - repoURL: https://github.com/danipl/ai-platform-gitops.git
+      targetRevision: main
+      ref: values
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: ai-gateway
+  syncPolicy:
+    automated:
+      prune: false
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=false
+      - ServerSideApply=true

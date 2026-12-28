@@ -12,6 +12,7 @@ spec:
   sourceRepos:
     - https://github.com/danipl/ai-platform-gitops.git
     - https://argoproj.github.io/argo-helm
+    - ghcr.io/berriai
   destinations:
     - server: https://kubernetes.default.svc
       namespace: argocd
