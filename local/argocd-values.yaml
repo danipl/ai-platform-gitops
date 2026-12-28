@@ -32,3 +32,9 @@ redis:
       memory: 32Mi
     limits:
       memory: 128Mi
+
+# Serve HTTP on argocd-server locally so http://argocd.localhost:18080 works
+# through Envoy Gateway without a 307 HTTPS redirect. Production keeps TLS on.
+configs:
+  params:
+    server.insecure: true

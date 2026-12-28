@@ -1,0 +1,11 @@
+# Local k3d overlay for Envoy Gateway (applied on top of platform/envoy-gateway/values.yaml).
+# Disposable local testbed sizing only — do not copy into production overlays.
+
+deployment:
+  envoyGateway:
+    resources:
+      requests:
+        cpu: 50m
+        memory: 128Mi
+      limits:
+        memory: 512Mi

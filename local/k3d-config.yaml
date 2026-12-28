@@ -20,9 +20,6 @@ options:
     - arg: --disable=traefik
       nodeFilters:
       - server:*
-    - arg: --disable=servicelb
-      nodeFilters:
-      - server:*
     nodeLabels:
     - label: platform.ai/nodepool=system
       nodeFilters:

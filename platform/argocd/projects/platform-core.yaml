@@ -13,6 +13,7 @@ spec:
     - https://github.com/danipl/ai-platform-gitops.git
     - https://argoproj.github.io/argo-helm
     - ghcr.io/berriai
+    - docker.io/envoyproxy
   destinations:
     - server: https://kubernetes.default.svc
       namespace: argocd
@@ -22,6 +23,8 @@ spec:
       namespace: inference
     - server: https://kubernetes.default.svc
       namespace: observability
+    - server: https://kubernetes.default.svc
+      namespace: envoy-gateway-system
   clusterResourceWhitelist:
     - group: ""
       kind: Namespace
@@ -35,6 +38,8 @@ spec:
       kind: ValidatingWebhookConfiguration
     - group: admissionregistration.k8s.io
       kind: MutatingWebhookConfiguration
+    - group: gateway.networking.k8s.io
+      kind: GatewayClass
   namespaceResourceWhitelist:
     - group: "*"
       kind: "*"

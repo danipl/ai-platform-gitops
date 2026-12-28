@@ -1,0 +1,44 @@
+# Base Envoy Gateway Helm values (docker.io/envoyproxy/gateway-helm 1.10.1)
+# Production-parity defaults per ADR-0004 and AGENTS.md.
+# Environment-specific overrides live in overlays (e.g. local/envoy-gateway-values.yaml).
+
+crds:
+  enabled: true
+
+createNamespace: false
+
+deployment:
+  replicas: 1
+  envoyGateway:
+    resources:
+      requests:
+        cpu: 100m
+        memory: 256Mi
+      limits:
+        memory: 1Gi
+  pod:
+    nodeSelector:
+      kubernetes.io/os: linux
+      platform.ai/nodepool: system
+    # In production EKS, pair the nodepool label with a taint and matching tolerations:
+    # tolerations:
+    #   - key: platform.ai/nodepool
+    #     operator: Equal
+    #     value: system
+    #     effect: NoSchedule
+    annotations:
+      prometheus.io/scrape: "true"
+      prometheus.io/port: "19001"
+
+certgen:
+  job:
+    pod:
+      nodeSelector:
+        kubernetes.io/os: linux
+        platform.ai/nodepool: system
+      resources:
+        requests:
+          cpu: 50m
+          memory: 64Mi
+        limits:
+          memory: 128Mi
