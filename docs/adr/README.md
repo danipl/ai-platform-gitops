@@ -20,3 +20,4 @@ This directory records **production architecture and technology decisions** for 
 | --- | --- | --- | --- |
 | [ADR-0001](./ADR-0001-network-default-cni.md) | Network — adopt platform-default CNI, defer eBPF policy engine | Accepted | 2026-12-21 |
 | [ADR-0002](./ADR-0002-gitops-argocd.md) | GitOps — adopt ArgoCD with App-of-Apps pattern | Accepted | 2026-12-22 |
+| [ADR-0003](./ADR-0003-ai-gateway-litellm.md) | AI Gateway — adopt LiteLLM Proxy | Accepted | 2026-12-28 |
