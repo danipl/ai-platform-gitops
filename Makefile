@@ -15,7 +15,7 @@ $(error CLUSTER_NAME is empty — is yq installed and local/k3d-config.yaml pres
 endif
 
 .DEFAULT_GOAL := help
-.PHONY: help cluster-up cluster-down cluster-status cluster-delete argocd-install argocd-bootstrap argocd-password argocd-portForward ai-gateway-secrets ai-gateway-credentials
+.PHONY: help cluster-up cluster-down cluster-status cluster-delete argocd-install argocd-bootstrap argocd-password ai-gateway-secrets ai-gateway-credentials
 
 help: ## Show available make targets and descriptions
 	@grep -E '^[a-zA-Z0-9_-]+:.*##' $(MAKEFILE_LIST) \
@@ -77,10 +77,6 @@ argocd-password: ## Print the initial ArgoCD admin password
 	@kubectl --context $(KUBE_CONTEXT) -n $(ARGOCD_NAMESPACE) \
 		get secret argocd-initial-admin-secret \
 		-o jsonpath='{.data.password}' | base64 -d; echo
-
-argocd-portForward: ## Port-forward ArgoCD UI to https://localhost:8080
-	@kubectl --context $(KUBE_CONTEXT) -n $(ARGOCD_NAMESPACE) \
-		port-forward svc/argocd-server 8080:443
 
 cluster-down: ## Stop the local k3d cluster
 	@k3d cluster list | grep -q "^$(CLUSTER_NAME) " \

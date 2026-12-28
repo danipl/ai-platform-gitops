@@ -1,0 +1,35 @@
+# Envoy Gateway Controller Application (per ADR-0004).
+# Multi-source: pinned upstream OCI Helm chart + base/local values from Git.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: envoy-gateway
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "0"
+spec:
+  project: platform-core
+  sources:
+    - repoURL: docker.io/envoyproxy
+      chart: gateway-helm
+      targetRevision: 1.10.1
+      helm:
+        releaseName: eg
+        valueFiles:
+          - $values/platform/envoy-gateway/values.yaml
+          # Local homelab sizing override; remove or replace with an environment
+          # overlay for real production clusters.
+          - $values/local/envoy-gateway-values.yaml
+    - repoURL: https://github.com/danipl/ai-platform-gitops.git
+      targetRevision: main
+      ref: values
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: envoy-gateway-system
+  syncPolicy:
+    automated:
+      prune: false
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=false
+      - ServerSideApply=true

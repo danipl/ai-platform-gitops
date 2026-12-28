@@ -1,0 +1,25 @@
+# Platform HTTPRoutes Application (per ADR-0004).
+# Runs at sync-wave 2 after the shared Gateway (wave 1).
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: gateway-routes
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "2"
+spec:
+  project: platform-core
+  source:
+    repoURL: https://github.com/danipl/ai-platform-gitops.git
+    targetRevision: main
+    path: platform/envoy-gateway/routes
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: envoy-gateway-system
+  syncPolicy:
+    automated:
+      prune: false
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=false
+      - SkipDryRunOnMissingResource=true

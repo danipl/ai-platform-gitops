@@ -1,0 +1,26 @@
+# EnvoyProxy, GatewayClass, and shared platform Gateway Application (per ADR-0004).
+# Runs at sync-wave 1 after Envoy Gateway CRDs and controller (wave 0).
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: envoy-gateway-config
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"
+spec:
+  project: platform-core
+  source:
+    repoURL: https://github.com/danipl/ai-platform-gitops.git
+    targetRevision: main
+    path: platform/envoy-gateway/config
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: envoy-gateway-system
+  syncPolicy:
+    automated:
+      prune: false
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=false
+      - ServerSideApply=true
+      - SkipDryRunOnMissingResource=true
