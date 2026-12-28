@@ -22,19 +22,24 @@ cluster-up:
 	@$(MAKE) argocd-install
 
 argocd-install:
-	@helm repo list 2>/dev/null | grep -q "^argo[[:space:]]" \
-		|| helm repo add argo https://argoproj.github.io/argo-helm
-	@helm show chart argo/argo-cd --version $(ARGOCD_CHART_VERSION) >/dev/null 2>&1 \
-		|| helm repo update argo
-	@helm upgrade --install argocd argo/argo-cd \
-		--version $(ARGOCD_CHART_VERSION) \
-		--namespace $(ARGOCD_NAMESPACE) \
-		--create-namespace \
-		--kube-context $(KUBE_CONTEXT) \
-		-f $(ARGOCD_VALUES) \
-		-f $(ARGOCD_LOCAL_VALUES) \
-		--wait \
-		--rollback-on-failure
+	@if kubectl --context $(KUBE_CONTEXT) -n $(ARGOCD_NAMESPACE) \
+		get application.argoproj.io/argocd >/dev/null 2>&1; then \
+		echo "ArgoCD is already self-managed (application/argocd exists); skipping Helm install/upgrade."; \
+	else \
+		helm repo list 2>/dev/null | grep -q "^argo[[:space:]]" \
+			|| helm repo add argo https://argoproj.github.io/argo-helm; \
+		helm show chart argo/argo-cd --version $(ARGOCD_CHART_VERSION) >/dev/null 2>&1 \
+			|| helm repo update argo; \
+		helm upgrade --install argocd argo/argo-cd \
+			--version $(ARGOCD_CHART_VERSION) \
+			--namespace $(ARGOCD_NAMESPACE) \
+			--create-namespace \
+			--kube-context $(KUBE_CONTEXT) \
+			-f $(ARGOCD_VALUES) \
+			-f $(ARGOCD_LOCAL_VALUES) \
+			--wait \
+			--rollback-on-failure; \
+	fi
 
 argocd-bootstrap:
 	@kubectl --context $(KUBE_CONTEXT) apply -f $(ARGOCD_PROJECT_FILE)
