@@ -15,3 +15,4 @@ Each recap captures:
 | [004](./004-gitops-argocd-decision.md) | GitOps controller decision (ADR-0002: ArgoCD + App-of-Apps) | Complete |
 | [005](./005-argocd-bootstrap.md) | ArgoCD local bootstrap (`10.20.13` / `v3.6.7`), base/local values, and idempotent `Makefile` | Complete |
 | [006](./006-argocd-app-of-apps.md) | ArgoCD `platform-core` `AppProject`, root App-of-Apps, self-management, and namespace scaffolds | Complete |
+| [007](./007-ai-gateway-litellm.md) | AI Gateway decision (ADR-0003: LiteLLM Proxy), idempotent `Makefile`, local PreSync fix, and live verification | Complete |
