@@ -1,0 +1,70 @@
+# Local k3d overlay for LiteLLM Proxy (applied on top of platform/ai-gateway/values.yaml).
+# Disposable local testbed sizing only — do not copy into production overlays.
+
+replicaCount: 1
+
+pdb:
+  enabled: false
+
+# Lightweight single-node proxy sizing for local laptop testbed.
+resources:
+  requests:
+    cpu: 100m
+    memory: 384Mi
+  limits:
+    memory: 1536Mi
+
+migrationJob:
+  resources:
+    requests:
+      cpu: 50m
+      memory: 256Mi
+    limits:
+      memory: 768Mi
+
+# Enable lightweight in-cluster PostgreSQL and Redis for local testing of
+# virtual keys, budgets, spend logs, Admin UI, and distributed rate limits.
+# Note: in litellm-helm 1.110.4, db.deployStandalone=true always wires the
+# proxy and bundled PostgreSQL through the chart-managed `litellm-dbcredentials`
+# secret; production sets db.useExisting=true and db.deployStandalone=false
+# to pull credentials from `litellm-secrets` (backed by a secret manager).
+db:
+  useExisting: false
+  deployStandalone: true
+
+postgresql:
+  auth:
+    username: litellm
+    database: litellm
+    existingSecret: litellm-dbcredentials
+  primary:
+    nodeSelector:
+      kubernetes.io/os: linux
+      platform.ai/nodepool: system
+    persistence:
+      size: 1Gi
+    resources:
+      requests:
+        cpu: 50m
+        memory: 128Mi
+      limits:
+        memory: 512Mi
+
+redis:
+  enabled: true
+  auth:
+    enabled: true
+    existingSecret: litellm-secrets
+    existingSecretPasswordKey: REDIS_PASSWORD
+  master:
+    nodeSelector:
+      kubernetes.io/os: linux
+      platform.ai/nodepool: system
+    persistence:
+      enabled: false
+    resources:
+      requests:
+        cpu: 25m
+        memory: 64Mi
+      limits:
+        memory: 256Mi
